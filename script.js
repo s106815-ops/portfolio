@@ -37,10 +37,10 @@ document.documentElement.classList.add('js');
   tick();
 
   document.addEventListener('mouseover', e => {
-    if (e.target.closest('a, button')) ring.classList.add('cursor-ring--hover');
+    if (e.target.closest('a, button, summary')) ring.classList.add('cursor-ring--hover');
   });
   document.addEventListener('mouseout', e => {
-    if (e.target.closest('a, button')) ring.classList.remove('cursor-ring--hover');
+    if (e.target.closest('a, button, summary')) ring.classList.remove('cursor-ring--hover');
   });
 })();
 
@@ -153,22 +153,80 @@ const counterObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.stats__number').forEach(el => counterObserver.observe(el));
 
-// ─── VIDEO CAROUSEL: strzałki ───
-const carousel = document.getElementById('videoCarousel');
-const prevBtn  = document.getElementById('carouselPrev');
-const nextBtn  = document.getElementById('carouselNext');
+// ─── FILMY: odtwarzanie na stronie ───
+// Link z data-embed otwiera film w okienku, zeby widz nie wychodzil ze strony.
+// Bez JavaScriptu i z Ctrl/Cmd zostaje zwyklym linkiem do YouTube albo Instagrama.
+(function () {
+  const links = document.querySelectorAll('a[data-embed]');
+  if (!links.length || typeof HTMLDialogElement !== 'function') return;
 
-if (carousel && prevBtn && nextBtn) {
-  const scrollAmount = () => carousel.querySelector('.video-card').offsetWidth + 16;
+  const teksty = document.documentElement.lang === 'en'
+    ? { zamknij: 'Close video', czekaj: 'Loading video…', youtube: 'Open on YouTube', instagram: 'Open on Instagram' }
+    : { zamknij: 'Zamknij film', czekaj: 'Wczytuję film…', youtube: 'Otwórz na YouTube', instagram: 'Otwórz na Instagramie' };
 
-  prevBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+  const player = document.createElement('dialog');
+  player.className = 'player';
+  player.setAttribute('aria-labelledby', 'playerTitle');
+  player.innerHTML = `
+    <div>
+      <div class="player__bar">
+        <p class="player__title" id="playerTitle"></p>
+        <button type="button" class="player__close" aria-label="${teksty.zamknij}">&times;</button>
+      </div>
+      <div class="player__frame"></div>
+      <a class="player__link" target="_blank" rel="noopener noreferrer"></a>
+    </div>`;
+  document.body.append(player);
+
+  const title = player.querySelector('.player__title');
+  const frame = player.querySelector('.player__frame');
+  const link  = player.querySelector('.player__link');
+
+  function openPlayer(source) {
+    const instagram = source.hostname.endsWith('instagram.com');
+
+    const iframe = document.createElement('iframe');
+    iframe.title = source.dataset.title;
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    // Instagram wczytuje sie kilka sekund, do tego czasu widac napis zamiast pustki
+    iframe.addEventListener('load', () => frame.classList.add('is-loaded'));
+    // YouTube odmawia odtwarzania, gdy nie wie, na jakiej stronie jest film
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.src = source.dataset.embed;
+    frame.classList.remove('is-loaded');
+    frame.dataset.czekaj = teksty.czekaj;
+    frame.replaceChildren(iframe);
+
+    title.textContent = source.dataset.title;
+    link.href = source.href;
+    link.textContent = instagram ? teksty.instagram : teksty.youtube;
+    player.classList.toggle('player--instagram', instagram);
+    document.documentElement.classList.add('player-open');
+    player.showModal();
+  }
+
+  links.forEach(source => {
+    source.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openPlayer(source);
+    });
   });
 
-  nextBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+  player.querySelector('.player__close').addEventListener('click', () => player.close());
+
+  // klikniecie w ciemne tlo obok filmu
+  player.addEventListener('click', e => {
+    if (e.target === player) player.close();
   });
-}
+
+  // przyciskiem, tlem albo Esc: usuniecie ramki zatrzymuje film
+  player.addEventListener('close', () => {
+    if (player.open) return;   // zdazyl sie juz otworzyc nastepny film
+    frame.replaceChildren();
+    document.documentElement.classList.remove('player-open');
+  });
+})();
 
 // ─── PROCES: sticky scroll ───
 const procesScrollWrap = document.getElementById('procesScrollWrap');
@@ -285,18 +343,9 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const lines = document.querySelectorAll('.hero__line');
-  const seq = [
-    { el: document.querySelector('.hero__badge'),   delay: 0   },
-    { el: lines[0],                                 delay: 150 },
-    { el: lines[1],                                 delay: 300 },
-    { el: document.querySelector('.hero__sub'),     delay: 480 },
-    { el: document.querySelector('.hero__actions'), delay: 630 },
-  ];
-
-  seq.forEach(({ el, delay }) => {
-    if (!el) return;
-    setTimeout(() => el.classList.add('hero--visible'), delay);
+  // wiersze naglowka, opis i przyciski pojawiaja sie po kolei
+  document.querySelectorAll('.hero__line, .hero__sub, .hero__actions').forEach((el, i) => {
+    setTimeout(() => el.classList.add('hero--visible'), i * 120);
   });
 })();
 
