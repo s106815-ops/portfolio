@@ -344,13 +344,14 @@ document.querySelectorAll('.faq__item').forEach(item => {
     const data = new FormData(form);
     const name = (data.get('name') || '').toString().trim();
     const mail = (data.get('email') || '').toString().trim();
-    const msg  = (data.get('message') || '').toString().trim();
+    // nie nazywac tej stalej "msg" - zaslonilaby funkcje msg() i formularz przestaje wysylac
+    const tresc = (data.get('message') || '').toString().trim();
     const endpoint = (form.dataset.endpoint || '').trim();
 
     // Fallback: brak skonfigurowanego endpointu
     if (!endpoint) {
       const subject = 'Zapytanie ze strony damians.me od ' + (name || 'nowego klienta');
-      const body = 'Imie: ' + name + '\nEmail: ' + mail + '\n\n' + msg;
+      const body = 'Imie: ' + name + '\nEmail: ' + mail + '\n\n' + tresc;
       window.location.href = 'mailto:' + form.dataset.mailto
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);

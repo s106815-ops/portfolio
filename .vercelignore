@@ -1,0 +1,10 @@
+# Na strone trafia tylko to, co jest wymienione nizej z wykrzyknikiem.
+# Reszta folderu (plany, szkice, zrzuty ekranu, ustawienia) zostaje prywatna.
+# Nowy plik obok index.html, np. favicon.ico albo robots.txt? Dopisz go tutaj.
+/*
+!index.html
+!script.js
+!style.css
+!vercel.json
+!assets
+!en
