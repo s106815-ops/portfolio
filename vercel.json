@@ -1,5 +1,14 @@
 {
   "buildCommand": null,
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "alias": ["damians.me", "www.damians.me"],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.damians.me" }],
+      "destination": "https://damians.me/$1",
+      "permanent": true
+    }
+  ]
 }
