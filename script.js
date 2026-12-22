@@ -73,23 +73,73 @@ if (burgerBtn && mobileMenu) {
 }
 
 // ─── STATS: animowane liczniki ───
+// Wartosci docelowe siedza w HTML jako tresc (dzialaja bez JS, w podgladach
+// linkow i dla botow). Animacja to tylko efekt wizualny: zeruje licznik
+// dopiero w momencie wejscia sekcji w viewport.
+
+// Polska odmiana rzeczownika przy liczbie: 1 -> rok, 2-4 -> lata, reszta -> lat
+function plForm(n, one, few, many) {
+  if (n === 1) return one;
+  const last = n % 10, lastTwo = n % 100;
+  if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) return few;
+  return many;
+}
+
+function labelFor(labelEl, n) {
+  if (!labelEl || !labelEl.dataset.pluralOne) return;
+  labelEl.textContent = plForm(
+    n,
+    labelEl.dataset.pluralOne,
+    labelEl.dataset.pluralFew,
+    labelEl.dataset.pluralMany
+  );
+}
+
 function animateCounter(el) {
   const target = parseInt(el.dataset.target, 10);
+  if (!Number.isFinite(target)) return;
   const suffix = el.dataset.suffix || '';
-  const duration = 1500;
-  const step = target / (duration / 16);
-  let current = 0;
+  const labelEl = el.parentElement
+    ? el.parentElement.querySelector('.stats__label[data-plural-one]')
+    : null;
 
-  const timer = setInterval(() => {
-    current += step;
-    if (current >= target) {
-      el.textContent = target + suffix;
-      clearInterval(timer);
-      el.classList.add('stats__number--glowing');
-    } else {
-      el.textContent = Math.floor(current) + suffix;
+  // Reduced motion: zostawiamy gotowa wartosc z HTML, bez liczenia
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.classList.add('stats__number--glowing');
+    return;
+  }
+
+  // Przy malej wartosci docelowej wyhamowanie dobija do konca w polowie czasu
+  // i licznik stoi. Skracamy czas, zeby "4+" nie czekalo w miejscu.
+  const duration = target <= 10 ? 900 : 1600;
+
+  // requestAnimationFrame zamiast setInterval: liczenie trzyma sie klatek
+  // (setInterval dryfuje i jest dlawiony w tle), a wykladnicze wyhamowanie
+  // sprawia, ze licznik startuje energicznie i miekko dochodzi do wartosci.
+  //
+  // UWAGA: rAF nie tyka w ukrytej karcie. Dlatego zerujemy licznik dopiero
+  // w pierwszej realnej klatce - gdyby animacja nigdy nie ruszyla, na ekranie
+  // zostaje gotowa wartosc z HTML zamiast "0".
+  let start = null;
+  function krok(czas) {
+    if (start === null) {
+      start = czas;
+      labelFor(labelEl, 0);
     }
-  }, 16);
+    const t = Math.min((czas - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);        // ease-out cubic
+    const shown = Math.round(target * eased);
+    el.textContent = shown + suffix;
+    labelFor(labelEl, shown);
+    if (t < 1) {
+      requestAnimationFrame(krok);
+    } else {
+      el.textContent = target + suffix;
+      labelFor(labelEl, target);
+      el.classList.add('stats__number--glowing');
+    }
+  }
+  requestAnimationFrame(krok);
 }
 
 const counterObserver = new IntersectionObserver((entries) => {
@@ -138,6 +188,13 @@ if (procesScrollWrap) {
 
   procesNodes.forEach((node, i) => {
     node.addEventListener('click', () => goToStep(i));
+    // wezly to role="button", wiec musza reagowac na Enter i spacje
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        goToStep(i);
+      }
+    });
   });
 
   if (prevBtn) prevBtn.addEventListener('click', () => goToStep(currentStepIdx - 1));
@@ -156,6 +213,8 @@ if (procesScrollWrap) {
       node.classList.remove('active', 'done');
       if (i < idx) node.classList.add('done');
       if (i === idx) node.classList.add('active');
+      if (i === idx) node.setAttribute('aria-current', 'step');
+      else node.removeAttribute('aria-current');
     });
 
     procesLines.forEach((line, i) => {
@@ -254,3 +313,71 @@ document.querySelectorAll('.faq__item').forEach(item => {
     body.style.maxHeight = isOpen ? '0' : body.scrollHeight + 'px';
   });
 });
+
+// ─── KONTAKT: wysylka formularza ───
+// Dwie sciezki:
+//  1) data-endpoint ustawiony (Formspree) -> wysylka w tle, bez przeladowania
+//  2) brak endpointu -> fallback mailto: otwiera klienta poczty z gotowa trescia,
+//     dzieki czemu formularz dziala od pierwszego dnia, zanim endpoint powstanie
+(function () {
+  const form   = document.getElementById('kontaktForm');
+  if (!form) return;
+  const status = document.getElementById('formStatus');
+  const submit = document.getElementById('kontaktSubmit');
+
+  // Komunikaty mozna nadpisac atrybutami data-msg-* na formularzu
+  // (wersja EN podaje swoje); bez nich lecą polskie domyslne.
+  function msg(key, domyslny) {
+    return form.dataset['msg' + key.charAt(0).toUpperCase() + key.slice(1)] || domyslny;
+  }
+
+  function setStatus(text, kind) {
+    if (!status) return;
+    status.textContent = text;
+    status.className = 'form-status' + (kind ? ' form-status--' + kind : '');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const name = (data.get('name') || '').toString().trim();
+    const mail = (data.get('email') || '').toString().trim();
+    const msg  = (data.get('message') || '').toString().trim();
+    const endpoint = (form.dataset.endpoint || '').trim();
+
+    // Fallback: brak skonfigurowanego endpointu
+    if (!endpoint) {
+      const subject = 'Zapytanie ze strony damians.me od ' + (name || 'nowego klienta');
+      const body = 'Imie: ' + name + '\nEmail: ' + mail + '\n\n' + msg;
+      window.location.href = 'mailto:' + form.dataset.mailto
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+      setStatus(msg('mailto', 'Otwieram Twój program pocztowy z gotową wiadomością.'), 'ok');
+      return;
+    }
+
+    submit.disabled = true;
+    const originalLabel = submit.textContent;
+    submit.textContent = msg('sending', 'Wysyłam...');
+    setStatus('');
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      setStatus(msg('ok', 'Dziękuję, wiadomość dotarła. Odezwę się najszybciej jak mogę.'), 'ok');
+    } catch (err) {
+      setStatus(msg('err', 'Nie udało się wysłać. Napisz proszę bezpośrednio na {mail}.')
+        .replace('{mail}', form.dataset.mailto), 'err');
+    } finally {
+      submit.disabled = false;
+      submit.textContent = originalLabel;
+    }
+  });
+})();

@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Damian Sadło — Montażysta Video</title>
-  <meta name="description" content="Buduję Twój autorytet przez content, który sprzedaje. Montaż wideo + strategia contentowa." />
+  <title>Damian Sadło | Montaż video dla ekspertów: finanse, trading, edukacja</title>
+  <meta name="description" content="Montuję content dla ekspertów od finansów i edukacji. Traderzy, inwestorzy, edukatorzy i popularyzatorzy nauki. Buduję autorytet, który sprzedaje wiedzę." />
+  <link rel="canonical" href="https://damians.me/" />
+  <link rel="alternate" hreflang="pl" href="https://damians.me/" />
+  <link rel="alternate" hreflang="en" href="https://damians.me/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://damians.me/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,7 +23,7 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="#" class="navbar__logo">
-        <img src="assets/Logo.png" alt="DAMED" class="navbar__logo-img" />
+        <img src="assets/logo-mark.png" alt="" aria-hidden="true" class="navbar__logo-img" width="34" height="32" />
         <span class="navbar__logo-text">DAMED</span>
       </a>
       <ul class="navbar__links">
@@ -28,6 +32,10 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Wybór języka">
+        <a href="#" class="lang-switch__opt is-active" aria-current="page">PL</a>
+        <a href="en/" class="lang-switch__opt">EN</a>
+      </div>
       <a href="#kontakt" class="btn btn--primary navbar__cta">Napisz do mnie</a>
       <button class="navbar__burger" id="burgerBtn" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -38,6 +46,10 @@
       <a href="#proces">Proces</a>
       <a href="#faq">FAQ</a>
       <a href="#kontakt">Kontakt</a>
+      <div class="lang-switch lang-switch--mobile" role="group" aria-label="Wybór języka">
+        <a href="#" class="lang-switch__opt is-active" aria-current="page">PL</a>
+        <a href="en/" class="lang-switch__opt">EN</a>
+      </div>
       <a href="#kontakt" class="btn btn--primary">Napisz do mnie</a>
     </div>
   </nav>
@@ -48,12 +60,12 @@
   <section class="hero" id="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__inner container">
-      <div class="hero__badge">Montażysta Video · Strateg Contentowy</div>
+      <div class="hero__badge">Montażysta Video · Finanse, Trading, Edukacja</div>
       <h1 class="hero__heading">
         <span class="hero__line">Buduję Twój autorytet</span>
         <span class="hero__line">przez content, który <em>sprzedaje.</em></span>
       </h1>
-      <p class="hero__sub">Projektuję treści, które budują niepodważalną pozycję lidera w Twojej branży.</p>
+      <p class="hero__sub">Pracuję z traderami, inwestorami, edukatorami i popularyzatorami nauki. Zamieniam wiedzę ekspercką w treści, które budują pozycję lidera w Twojej niszy.</p>
       <div class="hero__actions">
         <a href="#kontakt" class="btn btn--primary btn--lg">Napisz do mnie</a>
         <a href="#realizacje" class="btn btn--ghost btn--lg">Zobacz realizacje</a>
@@ -61,8 +73,8 @@
     </div>
     <div class="marquee-wrap">
       <div class="marquee">
-        <span>SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · STRATEGIA CONTENTU · MONTAŻ ·&nbsp;</span>
-        <span aria-hidden="true">SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · STRATEGIA CONTENTU · MONTAŻ ·&nbsp;</span>
+        <span>FINANSE · TRADING · EDUKACJA · MARKI EKSPERCKIE · POPULARYZACJA NAUKI · SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · STRATEGIA CONTENTU · MONTAŻ ·&nbsp;</span>
+        <span aria-hidden="true">FINANSE · TRADING · EDUKACJA · MARKI EKSPERCKIE · POPULARYZACJA NAUKI · SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · STRATEGIA CONTENTU · MONTAŻ ·&nbsp;</span>
       </div>
     </div>
   </section>
@@ -72,18 +84,21 @@
     <div class="container">
       <div class="stats__grid">
         <div class="stats__item reveal">
-          <span class="stats__number" data-target="40" data-suffix="M+">0</span>
+          <span class="stats__number" data-target="50" data-suffix="M+">50M+</span>
           <span class="stats__label">Wyświetleń wygenerowanych</span>
         </div>
         <div class="stats__divider"></div>
         <div class="stats__item reveal">
-          <span class="stats__number" data-target="1000" data-suffix="+">0</span>
+          <span class="stats__number" data-target="1000" data-suffix="+">1000+</span>
           <span class="stats__label">Sprzedaży wygenerowanych dla klientów</span>
         </div>
         <div class="stats__divider"></div>
         <div class="stats__item reveal">
-          <span class="stats__number" data-target="4" data-suffix="+">0</span>
-          <span class="stats__label">Lata doświadczenia</span>
+          <span class="stats__number" data-target="4" data-suffix="+">4+</span>
+          <span class="stats__label"
+                data-plural-one="Rok doświadczenia"
+                data-plural-few="Lata doświadczenia"
+                data-plural-many="Lat doświadczenia">Lata doświadczenia</span>
         </div>
       </div>
     </div>
@@ -98,76 +113,224 @@
     <!-- Marquee klientów -->
     <div class="clients-marquee-wrap">
       <div class="clients-marquee">
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/lala.jpg" alt="lalahorosz">
-            <div class="client-info">
-              <span class="client-name">lalahorosz</span>
-              <span class="client-stat">124 tys. obserwujących</span>
+        <div class="clients-marquee__half">
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/nauka-to-lubie.png" alt="Nauka. To Lubię" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Nauka. To Lubię</span>
+                <span class="client-stat">854 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/gawron-labs-logo.png" alt="Gawron Labs" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Gawron Labs</span>
+                <span class="client-stat">marka autorska, trading</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/mar.jpg" alt="Marketing HERO" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Marketing HERO</span>
+                <span class="client-stat">17,7 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/lala.jpg" alt="lalahorosz" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">lalahorosz</span>
+                <span class="client-stat">124 tys. obserwujących</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/podroze-wojownika-avatar.jpg" alt="Podróże Wojownika" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Podróże Wojownika</span>
+                <span class="client-stat">1,05 mln subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/bezplanu-avatar.jpg" alt="BezPlanu" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">BezPlanu</span>
+                <span class="client-stat">764 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <!-- kopia poszerza polowe (zeby nie bylo dziury); dla czytnikow ukryta -->
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/nauka-to-lubie.png" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Nauka. To Lubię</span>
+                <span class="client-stat">854 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/gawron-labs-logo.png" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Gawron Labs</span>
+                <span class="client-stat">marka autorska, trading</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/mar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Marketing HERO</span>
+                <span class="client-stat">17,7 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/lala.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">lalahorosz</span>
+                <span class="client-stat">124 tys. obserwujących</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/podroze-wojownika-avatar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Podróże Wojownika</span>
+                <span class="client-stat">1,05 mln subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/bezplanu-avatar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">BezPlanu</span>
+                <span class="client-stat">764 tys. subskrybentów</span>
+              </div>
             </div>
           </div>
         </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/wyjdz.jpg" alt="wyjdzdoswiata">
-            <div class="client-info">
-              <span class="client-name">wyjdzdoswiata</span>
-              <span class="client-stat">3,7 tys. obserwujących</span>
+        <div class="clients-marquee__half" aria-hidden="true">
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/nauka-to-lubie.png" alt="Nauka. To Lubię" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Nauka. To Lubię</span>
+                <span class="client-stat">854 tys. subskrybentów</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/mar.jpg" alt="Marketing HERO">
-            <div class="client-info">
-              <span class="client-name">Marketing HERO</span>
-              <span class="client-stat">17,7 tys. subskrybentów</span>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/gawron-labs-logo.png" alt="Gawron Labs" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Gawron Labs</span>
+                <span class="client-stat">marka autorska, trading</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/lece.jpeg" alt="lecenawakacje.pl">
-            <div class="client-info">
-              <span class="client-name">lecenawakacje.pl</span>
-              <span class="client-stat">17,5 tys. obserwujących</span>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/mar.jpg" alt="Marketing HERO" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Marketing HERO</span>
+                <span class="client-stat">17,7 tys. subskrybentów</span>
+              </div>
             </div>
           </div>
-        </div>
-        <!-- Duplikat dla seamless loop -->
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/lala.jpg" alt="lalahorosz">
-            <div class="client-info">
-              <span class="client-name">lalahorosz</span>
-              <span class="client-stat">124 tys. obserwujących</span>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/lala.jpg" alt="lalahorosz" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">lalahorosz</span>
+                <span class="client-stat">124 tys. obserwujących</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/wyjdz.jpg" alt="wyjdzdoswiata">
-            <div class="client-info">
-              <span class="client-name">wyjdzdoswiata</span>
-              <span class="client-stat">3,7 tys. obserwujących</span>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/podroze-wojownika-avatar.jpg" alt="Podróże Wojownika" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Podróże Wojownika</span>
+                <span class="client-stat">1,05 mln subskrybentów</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/mar.jpg" alt="Marketing HERO">
-            <div class="client-info">
-              <span class="client-name">Marketing HERO</span>
-              <span class="client-stat">17,7 tys. subskrybentów</span>
+          <div class="clients-marquee__item">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/bezplanu-avatar.jpg" alt="BezPlanu" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">BezPlanu</span>
+                <span class="client-stat">764 tys. subskrybentów</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="clients-marquee__item">
-          <div class="client-pill">
-            <img class="client-avatar" src="assets/lece.jpeg" alt="lecenawakacje.pl">
-            <div class="client-info">
-              <span class="client-name">lecenawakacje.pl</span>
-              <span class="client-stat">17,5 tys. obserwujących</span>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/nauka-to-lubie.png" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Nauka. To Lubię</span>
+                <span class="client-stat">854 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/gawron-labs-logo.png" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Gawron Labs</span>
+                <span class="client-stat">marka autorska, trading</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/mar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Marketing HERO</span>
+                <span class="client-stat">17,7 tys. subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/lala.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">lalahorosz</span>
+                <span class="client-stat">124 tys. obserwujących</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/podroze-wojownika-avatar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">Podróże Wojownika</span>
+                <span class="client-stat">1,05 mln subskrybentów</span>
+              </div>
+            </div>
+          </div>
+          <div class="clients-marquee__item" aria-hidden="true">
+            <div class="client-pill">
+              <img class="client-avatar" src="assets/bezplanu-avatar.jpg" alt="" loading="lazy" width="40" height="40">
+              <div class="client-info">
+                <span class="client-name">BezPlanu</span>
+                <span class="client-stat">764 tys. subskrybentów</span>
+              </div>
             </div>
           </div>
         </div>
@@ -187,6 +350,7 @@
       </a>
     </div>
     <p class="video-card__name">Nauka. To Lubię</p>
+    <p class="video-card__type">Materiał edukacyjny</p>
   </div>
   <div class="video-card reveal">
     <div class="video-card__thumb">
@@ -198,16 +362,7 @@
       </a>
     </div>
     <p class="video-card__name">Nauka. To Lubię #2</p>
-  </div>
-  <div class="video-card reveal">
-    <div class="video-card__thumb">
-      <img src="assets/gawron-labs.png" alt="Gawron Labs" class="video-card__img">
-      <a href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer" class="video-card__link">
-        <div class="video-card__play">▶</div>
-        <div class="video-card__overlay"><span>Gawron Labs</span><small>Instagram Reels</small></div>
-      </a>
-    </div>
-    <p class="video-card__name">Gawron Labs</p>
+    <p class="video-card__type">Materiał edukacyjny</p>
   </div>
   <div class="video-card reveal">
     <div class="video-card__thumb">
@@ -219,6 +374,29 @@
       </a>
     </div>
     <p class="video-card__name">Nauka. To Lubię #3</p>
+    <p class="video-card__type">Materiał edukacyjny</p>
+  </div>
+  <div class="video-card reveal">
+    <div class="video-card__thumb">
+      <img src="assets/gawron-labs.png" alt="Gawron Labs" class="video-card__img">
+      <a href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer" class="video-card__link">
+        <div class="video-card__play">▶</div>
+        <div class="video-card__overlay"><span>Gawron Labs</span><small>Instagram Reels</small></div>
+      </a>
+    </div>
+    <p class="video-card__name">Gawron Labs</p>
+    <p class="video-card__type">Materiał promocyjny</p>
+  </div>
+  <div class="video-card reveal">
+    <div class="video-card__thumb">
+      <img src="assets/gawron-labs-2.png" alt="Gawron Labs" class="video-card__img" loading="lazy">
+      <a href="https://www.instagram.com/reel/DYK5UtUvSQZ/" target="_blank" rel="noopener noreferrer" class="video-card__link">
+        <div class="video-card__play">▶</div>
+        <div class="video-card__overlay"><span>Gawron Labs</span><small>Instagram Reels</small></div>
+      </a>
+    </div>
+    <p class="video-card__name">Gawron Labs #2</p>
+    <p class="video-card__type">Materiał promocyjny</p>
   </div>
   <div class="video-card reveal">
     <div class="video-card__thumb">
@@ -230,6 +408,7 @@
       </a>
     </div>
     <p class="video-card__name">BezPlanu</p>
+    <p class="video-card__type">Materiał edukacyjny</p>
   </div>
   <div class="video-card reveal">
     <div class="video-card__thumb">
@@ -241,6 +420,7 @@
       </a>
     </div>
     <p class="video-card__name">Podróże Wojownika</p>
+    <p class="video-card__type">Materiał promocyjny</p>
   </div>
       </div>
       <button class="carousel-arrow carousel-arrow--right" id="carouselNext" aria-label="Następne">&#8594;</button>
@@ -251,7 +431,7 @@
   <section class="porownanie" id="porownanie">
     <div class="container">
       <p class="section-label reveal">Dlaczego ja?</p>
-      <h2 class="section-heading reveal">Nie tylko klikam — <em>współtworzę</em></h2>
+      <h2 class="section-heading reveal">Nie tylko klikam, <em>współtworzę</em></h2>
       <div class="porownanie__grid">
         <div class="porownanie__col porownanie__col--bad">
           <h3>Zwykły montażysta</h3>
@@ -261,16 +441,18 @@
             <li><span class="icon-no">✗</span> Nie sugeruje zmian w skrypcie</li>
             <li><span class="icon-no">✗</span> Oddaje plik i znika</li>
             <li><span class="icon-no">✗</span> Nie rozumie algorytmów platform</li>
+            <li><span class="icon-no">✗</span> Nie zna tematu, montuje w ciemno</li>
           </ul>
         </div>
         <div class="porownanie__col porownanie__col--good">
           <h3>Damian Sadło</h3>
           <ul>
-            <li><span class="icon-yes">✓</span> Doradza strategicznie — zanim zaczniesz nagrywać</li>
+            <li><span class="icon-yes">✓</span> Doradza strategicznie, zanim zaczniesz nagrywać</li>
             <li><span class="icon-yes">✓</span> Rozumie trendy i algorytmy platform</li>
+            <li><span class="icon-yes">✓</span> Zna tematykę: finanse, trading, edukacja, nauka</li>
             <li><span class="icon-yes">✓</span> Współpracuje przy skrypcie i koncepcji</li>
             <li><span class="icon-yes">✓</span> Zostaje z Tobą na długą metę</li>
-            <li><span class="icon-yes">✓</span> Nie jest klikaczem — jest partnerem w tworzeniu</li>
+            <li><span class="icon-yes">✓</span> Nie jest klikaczem, tylko partnerem w tworzeniu</li>
           </ul>
         </div>
       </div>
@@ -289,23 +471,23 @@
 
           <div class="nodes-col">
             <div class="node-group">
-              <div class="tl-node active" id="pn0" aria-label="Krok 1: Brief & Analiza">01</div>
+              <div class="tl-node active" id="pn0" role="button" tabindex="0" aria-label="Krok 1: Brief & Analiza" aria-current="step">01</div>
               <div class="node-line" id="pl0"></div>
             </div>
             <div class="node-group">
-              <div class="tl-node" id="pn1" aria-label="Krok 2: Strategia & Koncepcja">02</div>
+              <div class="tl-node" id="pn1" role="button" tabindex="0" aria-label="Krok 2: Strategia & Koncepcja">02</div>
               <div class="node-line" id="pl1"></div>
             </div>
             <div class="node-group">
-              <div class="tl-node" id="pn2" aria-label="Krok 3: Montaż">03</div>
+              <div class="tl-node" id="pn2" role="button" tabindex="0" aria-label="Krok 3: Montaż">03</div>
               <div class="node-line" id="pl2"></div>
             </div>
             <div class="node-group">
-              <div class="tl-node" id="pn3" aria-label="Krok 4: Korekty">04</div>
+              <div class="tl-node" id="pn3" role="button" tabindex="0" aria-label="Krok 4: Korekty">04</div>
               <div class="node-line" id="pl3"></div>
             </div>
             <div class="node-group node-group--last">
-              <div class="tl-node" id="pn4" aria-label="Krok 5: Dostawa & Optymalizacja">05</div>
+              <div class="tl-node" id="pn4" role="button" tabindex="0" aria-label="Krok 5: Dostawa & Optymalizacja">05</div>
             </div>
           </div>
 
@@ -359,7 +541,16 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </button>
           <div class="faq__body" id="faq-body-1">
-            <p>Zaczynamy od krótkiego briefu — poznaję Twoje cele i markę. Następnie proponuję koncepcję, realizuję montaż i dostarczam gotowe materiały z możliwością 2 rund poprawek.</p>
+            <p>Zaczynamy od krótkiego briefu, w którym poznaję Twoje cele i markę. Następnie proponuję koncepcję, realizuję montaż i dostarczam gotowe materiały z możliwością 2 rund poprawek.</p>
+          </div>
+        </div>
+        <div class="faq__item reveal">
+          <button class="faq__summary" aria-expanded="false" aria-controls="faq-body-6">
+            Czy znasz się na tematyce finansowej i naukowej?
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__body" id="faq-body-6">
+            <p>Tak. Rozumiem trading, rynki i mechanikę contentu edukacyjnego, więc nie montuję w ciemno. Wiem, co dzieje się na wykresie, o czym mówi ekspert i który fragment wypowiedzi jest tu najważniejszy. Dzięki temu nie musisz tłumaczyć mi podstaw ani pilnować, żeby montaż nie przekłamał merytoryki.</p>
           </div>
         </div>
         <div class="faq__item reveal">
@@ -395,7 +586,7 @@
             <span class="faq__icon" aria-hidden="true">+</span>
           </button>
           <div class="faq__body" id="faq-body-5">
-            <p>Wycena zależy od liczby filmów, ich długości i zakresu współpracy. Napisz do mnie — przygotuję ofertę dopasowaną do Twoich potrzeb.</p>
+            <p>Wycena zależy od liczby filmów, ich długości i zakresu współpracy. Napisz do mnie, a przygotuję ofertę dopasowaną do Twoich potrzeb.</p>
           </div>
         </div>
       </div>
@@ -407,8 +598,16 @@
     <div class="container">
       <p class="section-label reveal">Kontakt</p>
       <h2 class="section-heading reveal">Gotowy na wzrost?</h2>
-      <p class="kontakt__sub reveal">Napisz do mnie — omówimy Twoją markę i pokażę, jak mogę Ci pomóc.</p>
-      <form class="kontakt__form reveal" action="https://formspree.io/f/REPLACE_WITH_YOUR_ID" method="POST">
+      <p class="kontakt__sub reveal">Napisz do mnie, a omówimy Twoją markę i pokażę, jak mogę Ci pomóc.</p>
+      <!-- Wysylka przez Formspree (data-endpoint) - wiadomosc leci prosto na skrzynke.
+           action="mailto:" to zapasowa sciezka dla przegladarek bez JavaScriptu. -->
+      <form class="kontakt__form reveal"
+            id="kontaktForm"
+            data-endpoint="https://formspree.io/f/xgawpvbl"
+            data-mailto="damiansadlo82@gmail.com"
+            action="mailto:damiansadlo82@gmail.com"
+            method="POST"
+            enctype="text/plain">
         <div class="form-group">
           <label for="name" class="sr-only">Twoje imię</label>
           <input type="text" id="name" name="name" placeholder="Twoje imię" required />
@@ -421,7 +620,8 @@
           <label for="message" class="sr-only">Wiadomość</label>
           <textarea id="message" name="message" placeholder="Napisz kilka słów o swoim projekcie..." rows="5" required></textarea>
         </div>
-        <button type="submit" class="btn btn--primary btn--lg btn--full">Wyślij wiadomość</button>
+        <button type="submit" class="btn btn--primary btn--lg btn--full" id="kontaktSubmit">Wyślij wiadomość</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
       <div class="kontakt__social reveal">
         <a href="https://www.instagram.com/damed_ig/" target="_blank" rel="noopener noreferrer" class="kontakt__social-link">

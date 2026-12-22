@@ -9,6 +9,8 @@
   --text:      #ffffff;
   --text-muted:#888888;
   --border:    #222222;
+  --border-field: #666666;   /* pola formularza: 3.45:1, widoczna krawedz */
+  --font-body: 'Inter', sans-serif;
   --radius-sm: 8px;
   --radius-lg: 50px;
   --max-w:     1100px;
@@ -20,7 +22,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
@@ -81,7 +83,7 @@ em { font-style: italic; color: var(--accent); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 700;
   border-radius: var(--radius-lg);
@@ -94,7 +96,8 @@ em { font-style: italic; color: var(--accent); }
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
+  /* ciemny tekst zamiast bialego: 5.76:1 zamiast 3.44:1, bez ruszania koloru marki */
+  color: var(--bg);
 }
 
 .btn--primary:hover {
@@ -118,7 +121,8 @@ em { font-style: italic; color: var(--accent); }
 .btn--full { width: 100%; justify-content: center; }
 
 /* ─── REVEAL ANIMATION ─── */
-.reveal {
+/* Scope .js: bez JavaScriptu tresc zostaje widoczna (fallback, podglady linkow, SEO) */
+.js .reveal {
   opacity: 0;
   transform: translateY(32px);
   filter: blur(6px);
@@ -127,15 +131,35 @@ em { font-style: italic; color: var(--accent); }
               filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
 }
 
+/* ─── FOCUS ─── */
+/* Strona ukrywa kursor systemowy, wiec nawigacja klawiatura musi byc
+   wyraznie widoczna. Domyslny pierscien przegladarki (1px) ginie na czerni. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.btn:focus-visible,
+.lang-switch__opt:focus-visible {
+  outline-offset: 4px;
+}
+
+.video-card__link:focus-visible {
+  outline-offset: -3px;
+}
+
 /* ─── CURSOR ─── */
 @media (pointer: fine) {
-  body, a, button, input, textarea, select, label { cursor: none; }
+  body, a, button, select, label { cursor: none; }
+  /* pola tekstowe zachowuja belke - inaczej nie widac gdzie sie pisze */
+  input, textarea { cursor: text; }
 }
 
 #cursor-ring {
@@ -211,8 +235,9 @@ em { font-style: italic; color: var(--accent); }
 }
 
 .navbar__logo-img {
-  height: 32px;
+  height: 30px;
   width: auto;
+  /* sam znak na przezroczystym tle; napis DAMED jest obok jako tekst */
 }
 
 .navbar__links {
@@ -267,10 +292,50 @@ em { font-style: italic; color: var(--accent); }
 
 .navbar__mobile.open { display: flex; }
 
+/* Przelacznik jezyka PL/EN — bazowo PL */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.lang-switch__opt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-lg);
+  transition: color var(--transition), background var(--transition);
+}
+
+.lang-switch__opt:hover { color: var(--text); }
+
+.lang-switch__opt.is-active {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.lang-switch--hero {
+  width: fit-content;
+  margin: 0 auto 24px;
+}
+
+.lang-switch--mobile {
+  display: none;
+  align-self: flex-start;
+  margin: 16px 24px;
+}
+
 @media (max-width: 768px) {
   .navbar__links { display: none; }
   .navbar__cta { display: none; }
   .navbar__burger { display: flex; }
+  .navbar__inner .lang-switch { display: none; }
+  .lang-switch--mobile { display: flex; }
 }
 
 /* ─── HERO ─── */
@@ -493,7 +558,22 @@ em { font-style: italic; color: var(--accent); }
 
 .clients-marquee {
   display: flex;
-  animation: marquee-scroll 18s linear infinite;
+  animation: marquee-scroll 58s linear infinite;
+}
+
+/* Dwie identyczne polowy: animacja przesuwa o -50%, wiec sklejenie jest
+   niewidoczne. Kazda polowa musi byc szersza niz ekran, inaczej po
+   przewinieciu widac pusta przestrzen. */
+.clients-marquee__half {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Nazwiska klientow to dowod spoleczny - trzeba dac je przeczytac */
+.clients-marquee-wrap:hover .clients-marquee,
+.clients-marquee-wrap:focus-within .clients-marquee,
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
 }
 
 .clients-marquee__item {
@@ -638,6 +718,17 @@ em { font-style: italic; color: var(--accent); }
   text-align: center;
 }
 
+/* Rodzaj materialu pod nazwa klienta */
+.video-card__type {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+}
+
 .carousel-arrow {
   flex-shrink: 0;
   width: 40px;
@@ -719,15 +810,15 @@ em { font-style: italic; color: var(--accent); }
 .icon-no  { color: #ff4444; font-weight: 700; flex-shrink: 0; }
 .icon-yes { color: var(--accent); font-weight: 700; flex-shrink: 0; }
 
-/* Stagger reveal — stany startowe */
-.porownanie__col--bad li {
+/* Stagger reveal — stany startowe (tylko z JS, patrz fallback wyzej) */
+.js .porownanie__col--bad li {
   opacity: 0;
   transform: translateX(-14px);
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.porownanie__col--good li {
+.js .porownanie__col--good li {
   opacity: 0;
   transform: translateX(14px);
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
@@ -740,8 +831,8 @@ em { font-style: italic; color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .porownanie__col--bad li,
-  .porownanie__col--good li {
+  .js .porownanie__col--bad li,
+  .js .porownanie__col--good li {
     opacity: 1; transform: none; transition: none;
   }
 }
@@ -935,7 +1026,7 @@ em { font-style: italic; color: var(--accent); }
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition);
 }
@@ -982,7 +1073,7 @@ em { font-style: italic; color: var(--accent); }
 .faq__summary {
   width: 100%;
   padding: 20px 24px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
   color: var(--text);
@@ -1065,11 +1156,11 @@ em { font-style: italic; color: var(--accent); }
 .form-group textarea {
   width: 100%;
   background: var(--bg-3);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-field);
   border-radius: var(--radius-sm);
   padding: 14px 16px;
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
@@ -1085,6 +1176,16 @@ em { font-style: italic; color: var(--accent); }
 .form-group textarea::placeholder { color: var(--text-muted); }
 
 .form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-status {
+  margin-top: 14px;
+  font-size: 14px;
+  min-height: 20px;
+  text-align: center;
+}
+
+.form-status--ok  { color: var(--accent); }
+.form-status--err { color: #ff4444; }
 
 .kontakt__social {
   display: flex;
@@ -1207,7 +1308,7 @@ em { font-style: italic; color: var(--accent); }
 /* ─── ACCESSIBILITY: reduce motion ─── */
 @media (prefers-reduced-motion: reduce) {
   .marquee, .clients-marquee { animation: none; }
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     filter: none;
