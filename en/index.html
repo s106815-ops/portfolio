@@ -24,7 +24,6 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://img.youtube.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
@@ -38,10 +37,6 @@
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="#" class="navbar__logo">
-        <img src="../assets/logo-mark.png" alt="" aria-hidden="true" class="navbar__logo-img" width="34" height="32" />
-        <span class="navbar__logo-text">Damian Sadło</span>
-      </a>
       <ul class="navbar__links">
         <li><a href="#realizacje">Work</a></li>
         <li><a href="#proces">Process</a></li>
@@ -53,7 +48,7 @@
         <a href="#" class="lang-switch__opt is-active" aria-current="page">EN</a>
       </div>
       <a href="#kontakt" class="btn btn--primary navbar__cta">Get in touch</a>
-      <button class="navbar__burger" id="burgerBtn" aria-label="Menu">
+      <button class="navbar__burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -62,10 +57,6 @@
       <a href="#proces">Process</a>
       <a href="#faq">FAQ</a>
       <a href="#kontakt">Contact</a>
-      <div class="lang-switch lang-switch--mobile" role="group" aria-label="Language">
-        <a href="../" class="lang-switch__opt">PL</a>
-        <a href="#" class="lang-switch__opt is-active" aria-current="page">EN</a>
-      </div>
       <a href="#kontakt" class="btn btn--primary">Get in touch</a>
     </div>
   </nav>
@@ -77,57 +68,91 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__inner container">
       <div class="hero__text">
+        <p class="hero__name"><strong>Damian Sadło</strong>, video editor</p>
         <h1 class="hero__heading">
           <span class="hero__line">I turn hard topics</span>
           <span class="hero__line">into videos</span>
           <span class="hero__line">people watch</span>
         </h1>
-        <p class="hero__sub">Editing and motion graphics for experts in finance, business and science. Three shorts for Nauka. To Lubię, a Polish science channel, have nearly 750k views combined.</p>
+        <p class="hero__sub">Editing and motion graphics for experts in finance, business and science. These three shorts for Nauka. To Lubię, a Polish science channel, have over 1.7M views combined.</p>
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--primary btn--lg">Send a video, get a sample</a>
           <a href="#realizacje" class="btn btn--ghost btn--lg">More work</a>
         </div>
       </div>
-      <ul class="hero__clips" aria-label="Shorts edited for the Nauka. To Lubię channel">
+      <ul class="hero__clips" aria-label="Most viewed shorts for the Nauka. To Lubię channel">
         <li>
-          <a class="clip" href="https://www.youtube.com/shorts/dQw0T5yU2MQ" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.youtube-nocookie.com/embed/dQw0T5yU2MQ?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Atak hakerski na Polskę">
+          <a class="clip" href="https://www.youtube.com/shorts/Wrha1ziZWAs" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/Wrha1ziZWAs?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Metanowa katastrofa Bezosa. Dlaczego to wybuchło?">
             <span class="clip__thumb">
-              <img src="https://img.youtube.com/vi/dQw0T5yU2MQ/maxresdefault.jpg" alt="Short “Atak hakerski na Polskę” from the Nauka. To Lubię channel" width="1280" height="720" />
+              <img src="../assets/film-rakieta.webp" alt="Short “Metanowa katastrofa Bezosa. Dlaczego to wybuchło?” from the Nauka. To Lubię channel" width="405" height="720" fetchpriority="high" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
-            <strong class="clip__views">233k</strong>
+            <strong class="clip__views">1.08M</strong>
             <span class="clip__label">views</span>
           </a>
         </li>
         <li>
-          <a class="clip" href="https://www.youtube.com/shorts/U08aU-D08I8" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.youtube-nocookie.com/embed/U08aU-D08I8?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Szokujące zeznania pracowników Meta">
+          <a class="clip" href="https://www.youtube.com/shorts/r3tPTbOjVaQ" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/r3tPTbOjVaQ?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Skąd ten boom na diagnozy ADHD?">
             <span class="clip__thumb">
-              <img src="https://img.youtube.com/vi/U08aU-D08I8/maxresdefault.jpg" alt="Short “Szokujące zeznania pracowników Meta” from the Nauka. To Lubię channel" width="1280" height="720" />
+              <img src="../assets/film-adhd.webp" alt="Short “Skąd ten boom na diagnozy ADHD?” from the Nauka. To Lubię channel" width="405" height="720" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
-            <strong class="clip__views">282k</strong>
+            <strong class="clip__views">359k</strong>
             <span class="clip__label">views</span>
           </a>
         </li>
         <li>
-          <a class="clip" href="https://www.youtube.com/shorts/iP732tkgkAM" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.youtube-nocookie.com/embed/iP732tkgkAM?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Nauka świadomie wprowadzała w błąd?">
+          <a class="clip" href="https://www.youtube.com/shorts/nkaKr5lfVoo" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/nkaKr5lfVoo?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Rożek miażdży system matur?">
             <span class="clip__thumb">
-              <img src="https://img.youtube.com/vi/iP732tkgkAM/maxresdefault.jpg" alt="Short “Nauka świadomie wprowadzała w błąd?” from the Nauka. To Lubię channel" width="1280" height="720" />
+              <img src="../assets/film-matury.webp" alt="Short “Rożek miażdży system matur?” from the Nauka. To Lubię channel" width="405" height="720" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
-            <strong class="clip__views">232k</strong>
+            <strong class="clip__views">320k</strong>
             <span class="clip__label">views</span>
           </a>
         </li>
       </ul>
     </div>
-    <div class="marquee-wrap">
-      <div class="marquee">
-        <span>FINANCE · BUSINESS · TRADING · EDUCATION · EXPERT BRANDS · SCIENCE COMMUNICATION · SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · CONTENT STRATEGY · EDITING · ANIMATION ·&nbsp;</span>
-        <span aria-hidden="true">FINANCE · BUSINESS · TRADING · EDUCATION · EXPERT BRANDS · SCIENCE COMMUNICATION · SHORT FORM VIDEO · REELS · TIKTOK · YOUTUBE · CONTENT STRATEGY · EDITING · ANIMATION ·&nbsp;</span>
+    <div class="clients">
+      <h2 class="clients__label">Trusted by</h2>
+      <div class="clients__window">
+        <div class="clients__track">
+          <ul class="clients__list">
+            <li class="client">
+              <img class="client__avatar" src="../assets/nauka-to-lubie.png" alt="" width="44" height="44">
+              <span class="client__name">Nauka. To Lubię</span>
+              <span class="client__stat">868k subscribers</span>
+            </li>
+            <li class="client">
+              <img class="client__avatar" src="../assets/gawron-labs-logo.png" alt="" width="44" height="44">
+              <span class="client__name">Gawron Labs</span>
+              <span class="client__stat">expert brand, trading</span>
+            </li>
+            <li class="client">
+              <img class="client__avatar" src="../assets/mar.jpg" alt="" width="44" height="44">
+              <span class="client__name">Marketing HERO</span>
+              <span class="client__stat">20k subscribers</span>
+            </li>
+            <li class="client">
+              <img class="client__avatar" src="../assets/lala.jpg" alt="" width="44" height="44">
+              <span class="client__name">lalahorosz</span>
+              <span class="client__stat">126k followers</span>
+            </li>
+            <li class="client">
+              <img class="client__avatar" src="../assets/podroze-wojownika-avatar.jpg" alt="" width="44" height="44">
+              <span class="client__name">Podróże Wojownika</span>
+              <span class="client__stat">1.06M subscribers</span>
+            </li>
+            <li class="client">
+              <img class="client__avatar" src="../assets/bezplanu-avatar.jpg" alt="" width="44" height="44">
+              <span class="client__name">BezPlanu</span>
+              <span class="client__stat">779k subscribers</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -140,12 +165,10 @@
           <span class="stats__number" data-target="50" data-suffix="M+">50M+</span>
           <span class="stats__label">Views generated</span>
         </div>
-        <div class="stats__divider"></div>
         <div class="stats__item reveal">
           <span class="stats__number" data-target="1000" data-suffix="+">1000+</span>
           <span class="stats__label">Sales generated for clients</span>
         </div>
-        <div class="stats__divider"></div>
         <div class="stats__item reveal">
           <span class="stats__number" data-target="4" data-suffix="+">4+</span>
           <span class="stats__label"
@@ -160,254 +183,35 @@
   <!-- WORK -->
   <section class="realizacje" id="realizacje">
     <div class="container">
-      <p class="section-label reveal">Work</p>
-      <h2 class="section-heading reveal">Trusted by</h2>
-    </div>
-    <!-- Client marquee -->
-    <div class="clients-marquee-wrap">
-      <div class="clients-marquee">
-        <div class="clients-marquee__half">
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/nauka-to-lubie.png" alt="Nauka. To Lubię" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Nauka. To Lubię</span>
-                <span class="client-stat">868k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/gawron-labs-logo.png" alt="Gawron Labs" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Gawron Labs</span>
-                <span class="client-stat">expert brand, trading</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/mar.jpg" alt="Marketing HERO" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Marketing HERO</span>
-                <span class="client-stat">20k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/lala.jpg" alt="lalahorosz" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">lalahorosz</span>
-                <span class="client-stat">126k followers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/podroze-wojownika-avatar.jpg" alt="Podróże Wojownika" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Podróże Wojownika</span>
-                <span class="client-stat">1.06M subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/bezplanu-avatar.jpg" alt="BezPlanu" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">BezPlanu</span>
-                <span class="client-stat">779k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <!-- kopia poszerza polowe (zeby nie bylo dziury); dla czytnikow ukryta -->
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/nauka-to-lubie.png" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Nauka. To Lubię</span>
-                <span class="client-stat">868k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/gawron-labs-logo.png" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Gawron Labs</span>
-                <span class="client-stat">expert brand, trading</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/mar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Marketing HERO</span>
-                <span class="client-stat">20k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/lala.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">lalahorosz</span>
-                <span class="client-stat">126k followers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/podroze-wojownika-avatar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Podróże Wojownika</span>
-                <span class="client-stat">1.06M subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/bezplanu-avatar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">BezPlanu</span>
-                <span class="client-stat">779k subscribers</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="clients-marquee__half" aria-hidden="true">
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/nauka-to-lubie.png" alt="Nauka. To Lubię" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Nauka. To Lubię</span>
-                <span class="client-stat">868k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/gawron-labs-logo.png" alt="Gawron Labs" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Gawron Labs</span>
-                <span class="client-stat">expert brand, trading</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/mar.jpg" alt="Marketing HERO" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Marketing HERO</span>
-                <span class="client-stat">20k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/lala.jpg" alt="lalahorosz" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">lalahorosz</span>
-                <span class="client-stat">126k followers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/podroze-wojownika-avatar.jpg" alt="Podróże Wojownika" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Podróże Wojownika</span>
-                <span class="client-stat">1.06M subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/bezplanu-avatar.jpg" alt="BezPlanu" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">BezPlanu</span>
-                <span class="client-stat">779k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/nauka-to-lubie.png" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Nauka. To Lubię</span>
-                <span class="client-stat">868k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/gawron-labs-logo.png" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Gawron Labs</span>
-                <span class="client-stat">expert brand, trading</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/mar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Marketing HERO</span>
-                <span class="client-stat">20k subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/lala.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">lalahorosz</span>
-                <span class="client-stat">126k followers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/podroze-wojownika-avatar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">Podróże Wojownika</span>
-                <span class="client-stat">1.06M subscribers</span>
-              </div>
-            </div>
-          </div>
-          <div class="clients-marquee__item" aria-hidden="true">
-            <div class="client-pill">
-              <img class="client-avatar" src="../assets/bezplanu-avatar.jpg" alt="" loading="lazy" width="40" height="40">
-              <div class="client-info">
-                <span class="client-name">BezPlanu</span>
-                <span class="client-stat">779k subscribers</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container animacje">
-      <h3 class="animacje__heading reveal">Animation that explains the hard part</h3>
-      <p class="animacje__text reveal">When footage alone is not enough, I add a chart, a map, a counter or captions, so viewers can see at once what you are talking about.</p>
+      <h2 class="section-heading section-heading--tight reveal">More work</h2>
+      <p class="section-text reveal">When footage alone is not enough, I add a chart, a map, a counter or captions, so viewers can see at once what you are talking about.</p>
       <ul class="video-grid">
         <li class="reveal">
-          <a class="clip" href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.instagram.com/reel/DXRuTanDnFe/embed/" data-title="Gawron Labs">
+          <a class="clip" href="https://www.youtube.com/shorts/U08aU-D08I8" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/U08aU-D08I8?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Szokujące zeznania pracowników Meta">
             <span class="clip__thumb">
-              <img src="../assets/gawron-labs.png" alt="" loading="lazy" />
+              <img src="../assets/film-meta.webp" alt="" width="405" height="720" loading="lazy" />
+            </span>
+            <span class="clip__play" aria-hidden="true"></span>
+            <strong class="clip__name">Nauka. To Lubię</strong>
+            <span class="clip__label">282k views</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="clip" href="https://www.instagram.com/reel/DYK5UtUvSQZ/" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.instagram.com/reel/DYK5UtUvSQZ/embed/" data-title="Gawron Labs">
+            <span class="clip__thumb">
+              <img src="../assets/film-gawron-glowa.webp" alt="" width="405" height="720" loading="lazy" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
             <strong class="clip__name">Gawron Labs</strong>
-            <span class="clip__label">Animated chart and a counter of money spent on trading courses</span>
+            <span class="clip__label">Animated text, charts and 3D models</span>
           </a>
         </li>
         <li class="reveal">
           <a class="clip" href="https://www.tiktok.com/@bezplanuvlog/video/7499474501663460630" target="_blank" rel="noopener noreferrer">
             <span class="clip__thumb">
-              <img src="../assets/bezplanu.jpg" alt="" loading="lazy" />
+              <img src="../assets/film-bezplanu.webp" alt="" width="405" height="720" loading="lazy" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
             <strong class="clip__name">BezPlanu</strong>
@@ -415,10 +219,43 @@
           </a>
         </li>
         <li class="reveal">
+          <a class="clip" href="https://www.youtube.com/shorts/dQw0T5yU2MQ" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/dQw0T5yU2MQ?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Atak hakerski na Polskę">
+            <span class="clip__thumb">
+              <img src="../assets/film-iran.webp" alt="" width="405" height="720" loading="lazy" />
+            </span>
+            <span class="clip__play" aria-hidden="true"></span>
+            <strong class="clip__name">Nauka. To Lubię</strong>
+            <span class="clip__label">233k views</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="clip" href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.instagram.com/reel/DXRuTanDnFe/embed/" data-title="Gawron Labs">
+            <span class="clip__thumb">
+              <img src="../assets/film-gawron-wykres.webp" alt="" width="405" height="720" loading="lazy" />
+            </span>
+            <span class="clip__play" aria-hidden="true"></span>
+            <strong class="clip__name">Gawron Labs</strong>
+            <span class="clip__label">Animated chart and a counter of money spent on trading courses</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="clip" href="https://www.youtube.com/shorts/iP732tkgkAM" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/iP732tkgkAM?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Nauka świadomie wprowadzała w błąd?">
+            <span class="clip__thumb">
+              <img src="../assets/film-papierosy.webp" alt="" width="405" height="720" loading="lazy" />
+            </span>
+            <span class="clip__play" aria-hidden="true"></span>
+            <strong class="clip__name">Nauka. To Lubię</strong>
+            <span class="clip__label">232k views</span>
+          </a>
+        </li>
+        <li class="reveal">
           <a class="clip" href="https://www.instagram.com/reel/C-Z5l3QPmlB/" target="_blank" rel="noopener noreferrer"
              data-embed="https://www.instagram.com/reel/C-Z5l3QPmlB/embed/" data-title="Podróże Wojownika">
             <span class="clip__thumb">
-              <img src="../assets/podroze-wojownika.jpg" alt="" loading="lazy" />
+              <img src="../assets/film-podroze.webp" alt="" width="405" height="720" loading="lazy" />
             </span>
             <span class="clip__play" aria-hidden="true"></span>
             <strong class="clip__name">Podróże Wojownika</strong>
@@ -426,14 +263,11 @@
           </a>
         </li>
         <li class="reveal">
-          <a class="clip" href="https://www.instagram.com/reel/DYK5UtUvSQZ/" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.instagram.com/reel/DYK5UtUvSQZ/embed/" data-title="Gawron Labs">
-            <span class="clip__thumb">
-              <img src="../assets/gawron-labs-2.png" alt="" loading="lazy" />
-            </span>
+          <a class="clip clip--yours" href="#kontakt">
+            <span class="clip__thumb"><span class="clip__invite">Your video<br>goes here</span></span>
             <span class="clip__play" aria-hidden="true"></span>
-            <strong class="clip__name">Gawron Labs</strong>
-            <span class="clip__label">Animated text and cards with charts</span>
+            <strong class="clip__name">Send a video, get a sample</strong>
+            <span class="clip__label">A link to your footage is enough</span>
           </a>
         </li>
       </ul>
@@ -443,8 +277,7 @@
   <!-- COMPARISON -->
   <section class="porownanie" id="porownanie">
     <div class="container">
-      <p class="section-label reveal">Why me?</p>
-      <h2 class="section-heading reveal">I do not just click, <em>I co-create</em></h2>
+      <h2 class="section-heading reveal">I do not just click, I co-create</h2>
       <div class="porownanie__grid">
         <div class="porownanie__col porownanie__col--bad">
           <h3>An average editor</h3>
@@ -474,78 +307,36 @@
 
   <!-- PROCESS -->
   <section class="proces" id="proces">
-    <div class="container proces__header">
-      <p class="section-label reveal">How I work</p>
-      <h2 class="section-heading reveal">A simple process, <em>real results</em></h2>
-    </div>
-    <div class="proces__scroll-wrap" id="procesScrollWrap">
-      <div class="proces__sticky-panel">
-        <div class="proces__panel-inner">
-
-          <div class="nodes-col">
-            <div class="node-group">
-              <div class="tl-node active" id="pn0" role="button" tabindex="0" aria-label="Step 1: Brief & Analysis" aria-current="step">01</div>
-              <div class="node-line" id="pl0"></div>
-            </div>
-            <div class="node-group">
-              <div class="tl-node" id="pn1" role="button" tabindex="0" aria-label="Step 2: Strategy & Concept">02</div>
-              <div class="node-line" id="pl1"></div>
-            </div>
-            <div class="node-group">
-              <div class="tl-node" id="pn2" role="button" tabindex="0" aria-label="Step 3: Editing & Animation">03</div>
-              <div class="node-line" id="pl2"></div>
-            </div>
-            <div class="node-group">
-              <div class="tl-node" id="pn3" role="button" tabindex="0" aria-label="Step 4: Revisions">04</div>
-              <div class="node-line" id="pl3"></div>
-            </div>
-            <div class="node-group node-group--last">
-              <div class="tl-node" id="pn4" role="button" tabindex="0" aria-label="Step 5: Delivery & Optimisation">05</div>
-            </div>
-          </div>
-
-          <div class="step-area">
-            <div class="step-block active" id="pb0">
-              <span class="proces__step-num">01 — 05</span>
-              <h3>Brief & Analysis</h3>
-              <p>I get to know your brand, audience and goals. I analyse the competition and what already works in your niche.</p>
-            </div>
-            <div class="step-block" id="pb1">
-              <span class="proces__step-num">02 — 05</span>
-              <h3>Strategy & Concept</h3>
-              <p>I propose video formats, topics and scripts matched to your goals and to how the platforms work.</p>
-            </div>
-            <div class="step-block" id="pb2">
-              <span class="proces__step-num">03 — 05</span>
-              <h3>Editing & Animation</h3>
-              <p>I look after the story and the pacing, and explain the hard parts with animation. Every video is built to stop the scroll.</p>
-            </div>
-            <div class="step-block" id="pb3">
-              <span class="proces__step-num">04 — 05</span>
-              <h3>Revisions</h3>
-              <p>Two rounds of revisions included. I make changes quickly, without unnecessary back and forth.</p>
-            </div>
-            <div class="step-block" id="pb4">
-              <span class="proces__step-num">05 — 05</span>
-              <h3>Delivery & Optimisation</h3>
-              <p>I deliver finished files in the right formats and resolutions, plus guidance on distribution.</p>
-            </div>
-
-            <div class="proces__nav">
-              <button class="proces__nav-btn" id="processPrev" disabled>← Back</button>
-              <button class="proces__nav-btn proces__nav-btn--primary" id="processNext">Next →</button>
-            </div>
-          </div>
-
-        </div>
-      </div>
+    <div class="container">
+      <h2 class="section-heading reveal">A simple process, real results</h2>
+      <ol class="steps">
+        <li class="reveal">
+          <h3>Brief and analysis</h3>
+          <p>I get to know your brand, audience and goals. I analyse the competition and what already works in your niche.</p>
+        </li>
+        <li class="reveal">
+          <h3>Strategy and concept</h3>
+          <p>I propose video formats, topics and scripts matched to your goals and to how the platforms work.</p>
+        </li>
+        <li class="reveal">
+          <h3>Editing and animation</h3>
+          <p>I look after the story and the pacing, and explain the hard parts with animation. Every video is built to stop the scroll.</p>
+        </li>
+        <li class="reveal">
+          <h3>Revisions</h3>
+          <p>Two rounds of revisions included. I make changes quickly, without unnecessary back and forth.</p>
+        </li>
+        <li class="reveal">
+          <h3>Delivery and optimisation</h3>
+          <p>I deliver finished files in the right formats and resolutions, plus guidance on distribution.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="container">
-      <p class="section-label reveal">FAQ</p>
       <h2 class="section-heading reveal">Frequently asked questions</h2>
       <div class="faq__grid">
         <div class="faq__item reveal">
@@ -617,10 +408,11 @@
 
   <!-- CONTACT -->
   <section class="kontakt" id="kontakt">
-    <div class="container">
-      <p class="section-label reveal">Contact</p>
-      <h2 class="section-heading reveal">Send a video, get a sample</h2>
-      <p class="kontakt__sub reveal">Paste a link to your footage and tell me what it is about. I will edit a short part of it, so you can see what the whole could look like.</p>
+    <div class="container kontakt__grid">
+      <div class="kontakt__intro">
+        <h2 class="section-heading reveal">Send a video, get a sample</h2>
+        <p class="kontakt__sub reveal">Paste a link to your footage and tell me what it is about. I will edit a short part of it, so you can see what the whole could look like.</p>
+      </div>
       <!-- Wysylka przez Formspree (data-endpoint) - wiadomosc leci prosto na skrzynke.
            action="mailto:" to zapasowa sciezka dla przegladarek bez JavaScriptu. -->
       <form class="kontakt__form reveal"

@@ -63,14 +63,33 @@ if (navbar) {
 }
 
 if (burgerBtn && mobileMenu) {
-  burgerBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-  });
+  const setMenu = open => {
+    mobileMenu.classList.toggle('open', open);
+    if (navbar) navbar.classList.toggle('menu-open', open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  burgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
 
   mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    link.addEventListener('click', () => setMenu(false));
   });
 }
+
+// ─── KLIENCI: jadacy pasek ───
+// W HTML lista jest raz. Dwie kopie (ukryte dla czytnikow ekranu) domykaja petle.
+// Przy ograniczonym ruchu pasek stoi i mozna go przesunac palcem.
+(function () {
+  const okno = document.querySelector('.clients__window');
+  if (!okno || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lista = okno.querySelector('.clients__list');
+  for (let i = 0; i < 2; i++) {
+    const kopia = lista.cloneNode(true);
+    kopia.setAttribute('aria-hidden', 'true');
+    lista.after(kopia);
+  }
+  okno.classList.add('is-moving');
+})();
 
 // ─── STATS: animowane liczniki ───
 // Wartosci docelowe siedza w HTML jako tresc (dzialaja bez JS, w podgladach
@@ -228,72 +247,6 @@ document.querySelectorAll('.stats__number').forEach(el => counterObserver.observ
   });
 })();
 
-// ─── PROCES: sticky scroll ───
-const procesScrollWrap = document.getElementById('procesScrollWrap');
-const procesNodes = Array.from(document.querySelectorAll('.tl-node'));
-const procesLines = Array.from(document.querySelectorAll('.node-line'));
-const procesBlocks = Array.from(document.querySelectorAll('.step-block'));
-
-if (procesScrollWrap) {
-  let currentStepIdx = 0;
-  const prevBtn = document.getElementById('processPrev');
-  const nextBtn = document.getElementById('processNext');
-
-  function updateNavButtons() {
-    if (prevBtn) prevBtn.disabled = currentStepIdx === 0;
-    if (nextBtn) nextBtn.disabled = currentStepIdx === procesBlocks.length - 1;
-  }
-
-  procesNodes.forEach((node, i) => {
-    node.addEventListener('click', () => goToStep(i));
-    // wezly to role="button", wiec musza reagowac na Enter i spacje
-    node.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-        e.preventDefault();
-        goToStep(i);
-      }
-    });
-  });
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goToStep(currentStepIdx - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goToStep(currentStepIdx + 1));
-
-  function goToStep(idx) {
-    if (idx === currentStepIdx) return;
-
-    const oldBlock = procesBlocks[currentStepIdx];
-    oldBlock.querySelectorAll(':scope > .proces__step-num, :scope > h3, :scope > p').forEach(el => {
-      el.style.transition = 'none';
-    });
-    oldBlock.classList.remove('active');
-
-    procesNodes.forEach((node, i) => {
-      node.classList.remove('active', 'done');
-      if (i < idx) node.classList.add('done');
-      if (i === idx) node.classList.add('active');
-      if (i === idx) node.setAttribute('aria-current', 'step');
-      else node.removeAttribute('aria-current');
-    });
-
-    procesLines.forEach((line, i) => {
-      line.classList.toggle('filled', i < idx);
-    });
-
-    currentStepIdx = idx;
-
-    const newBlock = procesBlocks[idx];
-    newBlock.querySelectorAll(':scope > .proces__step-num, :scope > h3, :scope > p').forEach(el => {
-      el.style.transition = '';
-    });
-    void newBlock.offsetHeight;
-    newBlock.classList.add('active');
-
-    updateNavButtons();
-  }
-
-  updateNavButtons();
-}
-
 // ─── SCROLL REVEAL ───
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -343,8 +296,8 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // wiersze naglowka, opis i przyciski pojawiaja sie po kolei
-  document.querySelectorAll('.hero__line, .hero__sub, .hero__actions').forEach((el, i) => {
+  // nazwisko, wiersze naglowka, opis i przyciski pojawiaja sie po kolei
+  document.querySelectorAll('.hero__name, .hero__line, .hero__sub, .hero__actions').forEach((el, i) => {
     setTimeout(() => el.classList.add('hero--visible'), i * 120);
   });
 })();
