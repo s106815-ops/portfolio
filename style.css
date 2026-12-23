@@ -580,6 +580,17 @@ p { text-wrap: pretty; }
   .films__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; }
 }
 
+/* ─── O MNIE ─── */
+.omnie { padding-top: var(--section); overflow-x: clip; }
+.omnie__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px clamp(32px, 7vw, 112px); }
+/* ramka ma proporcje 4:5, a zdjecie jest odrobine dluzsze, zeby mialo sie gdzie unosic */
+.omnie__foto { justify-self: end; width: min(100%, 440px); aspect-ratio: 4/5; min-height: 0; border-radius: clamp(24px, 3vw, 40px); background: #e8e8ea; overflow: hidden; overflow: clip; }
+.omnie__foto img { width: 100%; }
+.omnie__opis { max-width: 36.25rem; margin-top: 30px; }
+.omnie__opis p { font-size: 1.25rem; line-height: 1.5; color: var(--grey); }
+.omnie__opis p:first-child { color: var(--ink); }
+.omnie__opis p + p { margin-top: 18px; }
+
 /* ─── OFERTA: OS CZASU ─── */
 .offer { padding-block: var(--section); overflow-x: clip; }
 .os {
@@ -853,6 +864,10 @@ html.player-open { overflow: hidden; }
 .ruch .path li.jest .path__text::before { scale: 1; }
 .ruch .path__text::after { transform: scaleX(var(--krok, 0)); }
 
+/* o mnie: pojawia sie ramka, a postac wjezdza w nia od dolu. --p to droga zdjecia przez ekran (0-1) */
+.ruch .omnie__foto img { translate: 0 18%; transform: translateY(calc((.5 - var(--p, .5)) * 5%)); transition: translate 1.4s var(--out) .12s; }
+.ruch .omnie__foto.jest img { translate: none; }
+
 .ruch .films__grid > li { opacity: 0; translate: 90px 40px; rotate: 5deg; transition: opacity .6s, translate 1.1s var(--out), rotate 1.1s var(--out); transition-delay: calc(var(--i, 0) * 85ms); }
 .ruch .films__grid.jest > li { opacity: 1; translate: none; rotate: none; }
 .ruch .films .clip__thumb { transition: transform .5s var(--out), box-shadow .4s; }
@@ -940,6 +955,9 @@ html.player-open { overflow: hidden; }
 }
 
 @media (max-width: 620px) {
+  .omnie__inner { grid-template-columns: minmax(0, 1fr); }
+  .omnie__foto { justify-self: start; }
+  .omnie__opis p { font-size: 1.125rem; }
   .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .kontakt__form .btn { width: 100%; }
 }

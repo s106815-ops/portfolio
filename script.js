@@ -929,6 +929,10 @@ if (RUCH) {
     }));
   }
 
+  // ─── ZDJECIE W SEKCJI O MNIE: postac lekko unosi sie w ramce ───
+  const portret = document.querySelector('.omnie__foto');
+  if (portret) scena(portret, [0, 1], [1, 0], p => portret.style.setProperty('--p', p.toFixed(4)));
+
   // ─── WIELKI PODPIS W STOPCE: glowica jedzie po literach do konca strony ───
   const podpis = document.getElementById('podpis');
   if (podpis) scena(podpis, [0, .96], [1, .98], p => {
