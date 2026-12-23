@@ -40,28 +40,28 @@
 
   <a class="skip" href="#tresc">Skip to content</a>
 
-  <!-- MENU: przy przewijaniu zwija sie do nazwiska i nazwy sekcji -->
+  <!-- MENU: szklana pigulka. Przy przewijaniu zwija sie do nazwiska, nazwy sekcji i trzech kropek -->
   <header class="nav" id="navbar">
     <div class="pill">
-      <a class="pill__name" href="#hero">Damian Sadło</a>
-      <div class="pill__fold pill__fold--btn">
-        <button class="pill__btn" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="pill__now">Menu</span></button>
-      </div>
+      <a class="pill__name" href="#hero" data-fala>Damian Sadło</a>
+      <div class="pill__fold pill__fold--btn"><div>
+        <button class="pill__btn" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="pill__now"><span id="pillNow"></span></span>
+          <span class="pill__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div></div>
       <div class="pill__fold pill__fold--menu" id="mobileMenu">
         <div class="pill__in">
           <nav class="pill__nav" aria-label="Main menu">
-            <a href="#realizacje">Work</a>
-            <a href="#oferta">Services</a>
-            <a href="#proces">How I work</a>
-            <a href="#faq">Questions</a>
+            <a href="#realizacje" data-fala>Work</a>
+            <a href="#oferta" data-fala>Services</a>
+            <a href="#proces" data-fala>How I work</a>
+            <a href="#faq" data-fala>Questions</a>
           </nav>
-          <div class="lang" role="group" aria-label="Language">
-            <a href="../" hreflang="pl">PL</a>
-            <a href="#" aria-current="page">EN</a>
-          </div>
+          <a class="pill__lang" href="../" hreflang="pl" lang="pl"><span aria-hidden="true" data-fala>PL</span><span>Wersja polska</span></a>
         </div>
       </div>
-      <a href="#kontakt" class="btn btn--sm">Get in touch</a>
+      <div class="pill__fold pill__fold--cta"><div><a class="pill__cta" href="#kontakt" data-fala>Get in touch</a></div></div>
     </div>
   </header>
 
@@ -73,10 +73,10 @@
     <div class="container hero__inner">
       <div class="hero__text">
         <p class="hero__name"><strong>Damian Sadło</strong>, video marketing for experts</p>
-        <h1 class="duo" data-slowa><span>I help experts</span> win clients with&nbsp;video</h1>
+        <h1 class="duo" data-slowa data-zmiany="with reels|with a website"><span>I help experts</span> win clients with&nbsp;video</h1>
         <p class="hero__sub">I plan and edit your reels, then build the website and the form that let a&nbsp;viewer get in touch with you.</p>
         <div class="hero__actions">
-          <a href="#kontakt" class="btn btn--lg">Let’s talk</a>
+          <a href="#kontakt" class="btn btn--lg"><span data-fala>Let’s talk</span><span class="strzalka" aria-hidden="true"></span></a>
           <a href="#realizacje" class="link">See a project from reel to enquiry</a>
         </div>
       </div>
@@ -356,7 +356,7 @@
         </li>
         <li class="films__invite">
           <p>Your video could be here</p>
-          <a href="#kontakt" class="btn">Get in touch</a>
+          <a href="#kontakt" class="btn"><span data-fala>Get in touch</span><span class="strzalka" aria-hidden="true"></span></a>
         </li>
       </ul>
   </section>
@@ -497,7 +497,7 @@
           <label for="message">What do you do and what do you need?</label>
           <textarea id="message" name="message" rows="5" required></textarea>
         </div>
-        <button type="submit" class="btn btn--lg" id="kontaktSubmit">Send message</button>
+        <button type="submit" class="btn btn--lg" id="kontaktSubmit"><span data-fala>Send message</span><span class="strzalka" aria-hidden="true"></span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <details class="rodo">
           <summary>I&nbsp;will use the details from this form only to reply to your message. <span>Details</span></summary>
@@ -514,6 +514,10 @@
       <span>© 2026 Damian Sadło</span>
       <a href="https://www.instagram.com/damiansadlo_/" target="_blank" rel="noopener noreferrer" class="link">Instagram</a>
       <a href="#hero" class="link">Back to top</a>
+    </div>
+    <!-- wielki podpis: glowica z osi czasu zapala litery, gdy dojezdzasz do konca strony -->
+    <div class="container" aria-hidden="true">
+      <div class="podpis" id="podpis"><p data-t="Damian Sadło">Damian Sadło</p></div>
     </div>
   </footer>
 
