@@ -555,11 +555,12 @@ p { text-wrap: pretty; }
 .case__scope dd { max-width: 30em; margin-top: 6px; font-size: 1rem; line-height: 1.5; color: var(--grey); }
 
 /* ─── WIECEJ ROLEK: TASMA ─── */
+/* bez animacji filmy stoja w siatce po cztery w rzedzie */
 .films { padding-block: var(--section); overflow-x: clip; }
 .films__grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px var(--gap);
   width: min(100% - 2 * var(--side), 1320px);
   margin: clamp(44px, 5vw, 72px) auto 0;
   perspective: 1600px;
@@ -568,17 +569,13 @@ p { text-wrap: pretty; }
   display: grid; align-content: center; justify-items: center; gap: 18px;
   aspect-ratio: 9/16;
   align-self: start;
-  padding: 20px;
+  padding: 20px 12px;
   border: 2px dashed var(--tick);
   border-radius: var(--r-card);
   text-align: center;
 }
 .films__invite p { max-width: 7em; font-size: 1.625rem; font-weight: 600; line-height: 1.12; letter-spacing: -.035em; }
 .films__invite .btn { white-space: normal; }
-/* bez animacji filmy stoja w siatce; w wezszym oknie po trzy w rzedzie, zeby bylo je dobrze widac */
-@media (min-width: 900px) and (max-width: 1199px) {
-  .films__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; }
-}
 
 /* ─── O MNIE ─── */
 .omnie { padding-top: var(--section); overflow-x: clip; }
@@ -882,7 +879,7 @@ html.player-open { overflow: hidden; }
 @media (min-width: 900px) {
   .start { min-height: min(100svh, 1000px); }
   .ruch .films__grid { display: flex; width: max-content; margin-inline: 0; padding-inline: max(var(--side), calc((100vw - 1320px) / 2)); will-change: transform; }
-  .ruch .films__grid > li { flex: none; width: clamp(240px, 19.5vw, 330px); }
+  .ruch .films__grid > li { flex: none; width: clamp(220px, 17.3vw, 300px); }
 }
 
 /* ─── MNIEJSZE EKRANY ─── */

@@ -890,12 +890,14 @@ if (RUCH) {
     window.addEventListener('resize', mierz);
     document.addEventListener('glebia', () => obudz(rysuj));
 
-    // rusza dopiero, gdy widac ja cala, wiec kazdy film (takze pierwszy i ostatni) da sie obejrzec
+    // rusza dopiero, gdy widac ja cala, wiec kazdy film (takze pierwszy i ostatni) da sie obejrzec.
+    // po drodze osuwa sie w odstep pod soba: dluzej ja widac, wiec w bok jedzie spokojniej
+    const OSUW = .15;   // jako czesc jej wysokosci
     const zapas = () => Math.max(0, tasma.offsetWidth - ekran.w);
-    const przejazd = scena(tasma, [1, 1], [.2, .08], p => {
+    const przejazd = scena(tasma, [1, 1], [.2 + OSUW, .08], p => {
       if (!szerokie()) { tasma.style.transform = ''; return; }
       px = p * zapas();
-      tasma.style.transform = `translate3d(${(-px).toFixed(1)}px, 0, 0)`;
+      tasma.style.transform = `translate3d(${(-px).toFixed(1)}px, ${(p * OSUW * tasma.offsetHeight).toFixed(1)}px, 0)`;
       obudz(rysuj);
     });
     // klawiatura: film z zaznaczeniem przyjezdza na srodek ekranu
