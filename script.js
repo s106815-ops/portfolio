@@ -1,176 +1,57 @@
-document.documentElement.classList.add('js');
-
-// ─── CUSTOM CURSOR ───
+// ─── MENU NA TELEFONIE ───
 (function () {
-  const ring = document.getElementById('cursor-ring');
-  const dot  = document.getElementById('cursor-dot');
-  if (!ring || !dot) return;
-  if (window.matchMedia('(pointer: coarse)').matches) return;
+  const button = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  if (!button || !menu) return;
+
+  const setMenu = open => {
+    menu.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () => menu.classList.contains('is-open');
+
+  button.addEventListener('click', () => setMenu(!isOpen()));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+  // Esc i dotkniecie strony poza menu tez je zamykaja
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setMenu(false);
+    button.focus();
+  });
+  document.addEventListener('click', e => {
+    if (isOpen() && !menu.contains(e.target) && !button.contains(e.target)) setMenu(false);
+  });
+})();
+
+// ─── PODGLAD ROLKI: krotka petla bez dzwieku ───
+// Gra tylko wtedy, gdy ja widac. Przy ograniczonym ruchu zostaje sam obrazek.
+(function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-  let visible = false;
+  document.querySelectorAll('.clip__loop').forEach(video => {
+    const button = video.closest('.path__screen').querySelector('.clip__pause');
+    let stoppedByUser = false;
 
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-    if (!visible) {
-      visible = true;
-      ring.style.opacity = '1';
-      dot.style.opacity  = '1';
-    }
-  });
+    const play = () => video.play().catch(() => { /* przegladarka zabronila, zostaje obrazek */ });
+    const label = () => {
+      button.classList.toggle('is-paused', stoppedByUser);
+      button.setAttribute('aria-label', stoppedByUser ? button.dataset.graj : button.dataset.pauza);
+    };
 
-  document.addEventListener('mouseleave', () => {
-    ring.style.opacity = '0';
-    dot.style.opacity  = '0';
-    visible = false;
-  });
+    button.addEventListener('click', () => {
+      stoppedByUser = !stoppedByUser;
+      if (stoppedByUser) video.pause(); else play();
+      label();
+    });
+    button.hidden = false;
+    label();
 
-  function tick() {
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-    requestAnimationFrame(tick);
-  }
-  tick();
-
-  document.addEventListener('mouseover', e => {
-    if (e.target.closest('a, button, summary')) ring.classList.add('cursor-ring--hover');
-  });
-  document.addEventListener('mouseout', e => {
-    if (e.target.closest('a, button, summary')) ring.classList.remove('cursor-ring--hover');
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !stoppedByUser) play(); else video.pause();
+    }, { threshold: 0.25 }).observe(video);
   });
 })();
-
-// ─── NAVBAR: scroll effect + mobile menu ───
-const navbar = document.getElementById('navbar');
-const burgerBtn = document.getElementById('burgerBtn');
-const mobileMenu = document.getElementById('mobileMenu');
-
-if (navbar) {
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-}
-
-if (burgerBtn && mobileMenu) {
-  const setMenu = open => {
-    mobileMenu.classList.toggle('open', open);
-    if (navbar) navbar.classList.toggle('menu-open', open);
-    burgerBtn.setAttribute('aria-expanded', String(open));
-  };
-
-  burgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-}
-
-// ─── KLIENCI: jadacy pasek ───
-// W HTML lista jest raz. Dwie kopie (ukryte dla czytnikow ekranu) domykaja petle.
-// Przy ograniczonym ruchu pasek stoi i mozna go przesunac palcem.
-(function () {
-  const okno = document.querySelector('.clients__window');
-  if (!okno || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const lista = okno.querySelector('.clients__list');
-  for (let i = 0; i < 2; i++) {
-    const kopia = lista.cloneNode(true);
-    kopia.setAttribute('aria-hidden', 'true');
-    lista.after(kopia);
-  }
-  okno.classList.add('is-moving');
-})();
-
-// ─── STATS: animowane liczniki ───
-// Wartosci docelowe siedza w HTML jako tresc (dzialaja bez JS, w podgladach
-// linkow i dla botow). Animacja to tylko efekt wizualny: zeruje licznik
-// dopiero w momencie wejscia sekcji w viewport.
-
-// Polska odmiana rzeczownika przy liczbie: 1 -> rok, 2-4 -> lata, reszta -> lat
-function plForm(n, one, few, many) {
-  if (n === 1) return one;
-  const last = n % 10, lastTwo = n % 100;
-  if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) return few;
-  return many;
-}
-
-function labelFor(labelEl, n) {
-  if (!labelEl || !labelEl.dataset.pluralOne) return;
-  labelEl.textContent = plForm(
-    n,
-    labelEl.dataset.pluralOne,
-    labelEl.dataset.pluralFew,
-    labelEl.dataset.pluralMany
-  );
-}
-
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target, 10);
-  if (!Number.isFinite(target)) return;
-  const suffix = el.dataset.suffix || '';
-  const labelEl = el.parentElement
-    ? el.parentElement.querySelector('.stats__label[data-plural-one]')
-    : null;
-
-  // Reduced motion: zostawiamy gotowa wartosc z HTML, bez liczenia
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.classList.add('stats__number--glowing');
-    return;
-  }
-
-  // Przy malej wartosci docelowej wyhamowanie dobija do konca w polowie czasu
-  // i licznik stoi. Skracamy czas, zeby "4+" nie czekalo w miejscu.
-  const duration = target <= 10 ? 900 : 1600;
-
-  // requestAnimationFrame zamiast setInterval: liczenie trzyma sie klatek
-  // (setInterval dryfuje i jest dlawiony w tle), a wykladnicze wyhamowanie
-  // sprawia, ze licznik startuje energicznie i miekko dochodzi do wartosci.
-  //
-  // UWAGA: rAF nie tyka w ukrytej karcie. Dlatego zerujemy licznik dopiero
-  // w pierwszej realnej klatce - gdyby animacja nigdy nie ruszyla, na ekranie
-  // zostaje gotowa wartosc z HTML zamiast "0".
-  let start = null;
-  function krok(czas) {
-    if (start === null) {
-      start = czas;
-      labelFor(labelEl, 0);
-    }
-    const t = Math.min((czas - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);        // ease-out cubic
-    const shown = Math.round(target * eased);
-    el.textContent = shown + suffix;
-    labelFor(labelEl, shown);
-    if (t < 1) {
-      requestAnimationFrame(krok);
-    } else {
-      el.textContent = target + suffix;
-      labelFor(labelEl, target);
-      el.classList.add('stats__number--glowing');
-    }
-  }
-  requestAnimationFrame(krok);
-}
-
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateCounter(entry.target);
-      counterObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stats__number').forEach(el => counterObserver.observe(el));
 
 // ─── FILMY: odtwarzanie na stronie ───
 // Link z data-embed otwiera film w okienku, zeby widz nie wychodzil ze strony.
@@ -193,7 +74,7 @@ document.querySelectorAll('.stats__number').forEach(el => counterObserver.observ
         <button type="button" class="player__close" aria-label="${teksty.zamknij}">&times;</button>
       </div>
       <div class="player__frame"></div>
-      <a class="player__link" target="_blank" rel="noopener noreferrer"></a>
+      <a class="player__link link" target="_blank" rel="noopener noreferrer"></a>
     </div>`;
   document.body.append(player);
 
@@ -247,137 +128,43 @@ document.querySelectorAll('.stats__number').forEach(el => counterObserver.observ
   });
 })();
 
-// ─── SCROLL REVEAL ───
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      // Staggered delay dla elementów w tej samej sekcji
-      const siblings = entry.target.parentElement.querySelectorAll('.reveal');
-      let delay = 0;
-      siblings.forEach((el, idx) => {
-        if (el === entry.target) delay = idx * 80;
-      });
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, delay);
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// ─── PORÓWNANIE: staggered list ───
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const grid = document.querySelector('.porownanie__grid');
-  if (!grid) return;
-
-  const badLis  = Array.from(grid.querySelectorAll('.porownanie__col--bad li'));
-  const goodLis = Array.from(grid.querySelectorAll('.porownanie__col--good li'));
-
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      badLis.forEach((li, i) => {
-        setTimeout(() => li.classList.add('por-visible'), i * 100);
-      });
-      goodLis.forEach((li, i) => {
-        setTimeout(() => li.classList.add('por-visible'), i * 100 + 60);
-      });
-      obs.unobserve(entry.target);
-    });
-  }, { threshold: 0.2 });
-
-  obs.observe(grid);
-})();
-
-// ─── HERO REVEAL ───
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // nazwisko, wiersze naglowka, opis i przyciski pojawiaja sie po kolei
-  document.querySelectorAll('.hero__name, .hero__line, .hero__sub, .hero__actions').forEach((el, i) => {
-    setTimeout(() => el.classList.add('hero--visible'), i * 120);
-  });
-})();
-
-// ─── FAQ: smooth toggle ───
-document.querySelectorAll('.faq__item').forEach(item => {
-  const btn  = item.querySelector('.faq__summary');
-  const body = item.querySelector('.faq__body');
-  if (!btn || !body) return;
-
-  btn.addEventListener('click', () => {
-    const isOpen = item.classList.contains('open');
-    item.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(!isOpen));
-    body.style.maxHeight = isOpen ? '0' : body.scrollHeight + 'px';
-  });
-});
-
 // ─── KONTAKT: wysylka formularza ───
-// Dwie sciezki:
-//  1) data-endpoint ustawiony (Formspree) -> wysylka w tle, bez przeladowania
-//  2) brak endpointu -> fallback mailto: otwiera klienta poczty z gotowa trescia,
-//     dzieki czemu formularz dziala od pierwszego dnia, zanim endpoint powstanie
+// Wiadomosc idzie w tle na adres z atrybutu action (Formspree), bez przeladowania strony.
 (function () {
-  const form   = document.getElementById('kontaktForm');
+  const form = document.getElementById('kontaktForm');
   if (!form) return;
   const status = document.getElementById('formStatus');
   const submit = document.getElementById('kontaktSubmit');
 
   // Komunikaty mozna nadpisac atrybutami data-msg-* na formularzu
-  // (wersja EN podaje swoje); bez nich lecą polskie domyslne.
+  // (wersja EN podaje swoje); bez nich leca polskie domyslne.
   function msg(key, domyslny) {
     return form.dataset['msg' + key.charAt(0).toUpperCase() + key.slice(1)] || domyslny;
   }
 
-  function setStatus(text, kind) {
-    if (!status) return;
+  function setStatus(text) {
     status.textContent = text;
-    status.className = 'form-status' + (kind ? ' form-status--' + kind : '');
   }
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
 
-    const data = new FormData(form);
-    const name = (data.get('name') || '').toString().trim();
-    const mail = (data.get('email') || '').toString().trim();
-    // nie nazywac tej stalej "msg" - zaslonilaby funkcje msg() i formularz przestaje wysylac
-    const tresc = (data.get('message') || '').toString().trim();
-    const endpoint = (form.dataset.endpoint || '').trim();
-
-    // Fallback: brak skonfigurowanego endpointu
-    if (!endpoint) {
-      const subject = 'Zapytanie ze strony damians.me od ' + (name || 'nowego klienta');
-      const body = 'Imie: ' + name + '\nEmail: ' + mail + '\n\n' + tresc;
-      window.location.href = 'mailto:' + form.dataset.mailto
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-      setStatus(msg('mailto', 'Otwieram Twój program pocztowy z gotową wiadomością.'), 'ok');
-      return;
-    }
-
-    submit.disabled = true;
     const originalLabel = submit.textContent;
+    submit.disabled = true;
     submit.textContent = msg('sending', 'Wysyłam...');
     setStatus('');
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
-        body: data
+        body: new FormData(form)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset();
-      setStatus(msg('ok', 'Dziękuję, wiadomość dotarła. Odezwę się najszybciej jak mogę.'), 'ok');
+      setStatus(msg('ok', 'Dziękuję, wiadomość dotarła. Odezwę się najszybciej jak mogę.'));
     } catch (err) {
-      setStatus(msg('err', 'Nie udało się wysłać. Napisz proszę bezpośrednio na {mail}.')
-        .replace('{mail}', form.dataset.mailto), 'err');
+      setStatus(msg('err', 'Nie udało się wysłać. Spróbuj jeszcze raz albo napisz do mnie na Instagramie: @damiansadlo_.'));
     } finally {
       submit.disabled = false;
       submit.textContent = originalLabel;
