@@ -1,27 +1,144 @@
-// ─── MENU NA TELEFONIE ───
+// ─── WSPOLNE ───
+const korzen = document.documentElement;
+// klase "ruch" dodaje skrypt w naglowku strony, chyba ze system prosi o ograniczony ruch
+const RUCH = korzen.classList.contains('ruch');
+const EN = korzen.lang === 'en';
+const MYSZ = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const tnij = (v, od = 0, doo = 1) => Math.min(doo, Math.max(od, v));
+const gladko = t => t * t * (3 - 2 * t);
+const szerokie = () => window.innerWidth >= 900;
+
+// Jedna petla rysowania dla calej strony. Funkcja zwraca true, dopoki ma co robic,
+// wiec gdy nic sie nie rusza, strona nie zuzywa procesora.
+const zadania = new Set();
+let klatkaNr = 0, poprzednia = 0;
+function obudz(f) {
+  zadania.add(f);
+  if (!klatkaNr) { poprzednia = 0; klatkaNr = requestAnimationFrame(klatka); }
+}
+function klatka(teraz) {
+  const dt = poprzednia ? Math.min(.05, (teraz - poprzednia) / 1000) : 1 / 60;
+  poprzednia = teraz;
+  for (const f of [...zadania]) if (!f(dt)) zadania.delete(f);
+  klatkaNr = zadania.size ? requestAnimationFrame(klatka) : 0;
+}
+
+// ─── RUCH ZWIAZANY Z PRZEWIJANIEM ───
+// Strona przewija sie zwyczajnie, nic jej nie zatrzymuje. Scena dostaje liczbe 0-1:
+// jak daleko element przeszedl przez ekran. Polozenia mierzymy raz, nie w kazdej klatce.
+const sceny = [];
+const ekran = { w: window.innerWidth, h: window.innerHeight };
+let widok = window.scrollY;   // przewiniecie, lekko wygladzone
+const odGory = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+
+// od i doo to pary [miejsce na elemencie, miejsce na ekranie], np. [0, .9]: gora elementu na 90% ekranu
+function scena(el, od, doo, rysuj) {
+  const s = { el, od, doo, rysuj, p: -1 };
+  sceny.push(s);
+  return s;
+}
+
+function zmierz() {
+  ekran.w = window.innerWidth; ekran.h = window.innerHeight;
+  const koniec = korzen.scrollHeight - ekran.h;
+  for (const s of sceny) {
+    const y = odGory(s.el), h = s.el.offsetHeight;
+    s.b = Math.min(y + h * s.doo[0] - ekran.h * s.doo[1], koniec);
+    s.a = Math.min(y + h * s.od[0] - ekran.h * s.od[1], s.b - 1);
+    s.p = -1;
+  }
+  obudz(przewin);
+}
+function przewin(dt) {
+  widok += (window.scrollY - widok) * (1 - Math.exp(-dt * 13));
+  if (Math.abs(window.scrollY - widok) < .4) widok = window.scrollY;
+  for (const s of sceny) {
+    const p = tnij((widok - s.a) / (s.b - s.a));
+    if (p !== s.p) { s.p = p; s.rysuj(p); }
+  }
+  return widok !== window.scrollY;
+}
+if (RUCH) {
+  window.addEventListener('scroll', () => obudz(przewin), { passive: true });
+  // zmiana okna, rozwiniete pytanie, doczytany kroj pisma: polozenia trzeba zmierzyc od nowa
+  let plan = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(plan); plan = requestAnimationFrame(zmierz); }).observe(document.body);
+  window.addEventListener('resize', () => { cancelAnimationFrame(plan); plan = requestAnimationFrame(zmierz); });
+}
+
+// ─── MENU ───
 (function () {
-  const button = document.getElementById('burgerBtn');
+  const pigulka = document.querySelector('.pill');
+  const przycisk = document.getElementById('burgerBtn');
   const menu = document.getElementById('mobileMenu');
-  if (!button || !menu) return;
+  if (!pigulka || !przycisk || !menu) return;
+  const napis = przycisk.querySelector('.pill__now');
+  const linki = [...menu.querySelectorAll('.pill__nav a')];
+  const nav = menu.querySelector('.pill__nav');
 
-  const setMenu = open => {
-    menu.classList.toggle('is-open', open);
-    button.setAttribute('aria-expanded', String(open));
+  const otwarte = () => pigulka.classList.contains('is-open');
+  const ustaw = tak => {
+    pigulka.classList.toggle('is-open', tak);
+    przycisk.setAttribute('aria-expanded', String(tak));
   };
-  const isOpen = () => menu.classList.contains('is-open');
-
-  button.addEventListener('click', () => setMenu(!isOpen()));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-
+  przycisk.addEventListener('click', () => ustaw(!otwarte()));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) ustaw(false); });
   // Esc i dotkniecie strony poza menu tez je zamykaja
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !isOpen()) return;
-    setMenu(false);
-    button.focus();
+    if (e.key !== 'Escape' || !otwarte()) return;
+    ustaw(false);
+    przycisk.focus();
   });
-  document.addEventListener('click', e => {
-    if (isOpen() && !menu.contains(e.target) && !button.contains(e.target)) setMenu(false);
-  });
+  document.addEventListener('click', e => { if (otwarte() && !pigulka.contains(e.target)) ustaw(false); });
+
+  // jasna plamka pod linkiem: pod kursorem albo pod biezaca sekcja
+  let biezacy = null;
+  const plamka = a => {
+    nav.style.setProperty('--po', a ? 1 : 0);
+    if (!a) return;
+    nav.style.setProperty('--px', a.offsetLeft + 'px');
+    nav.style.setProperty('--pw', a.offsetWidth + 'px');
+  };
+  linki.forEach(a => a.addEventListener('pointerenter', () => plamka(a)));
+  nav.addEventListener('pointerleave', () => plamka(biezacy));
+
+  // zwijanie przy przewijaniu; mysz albo klawiatura nad menu rozwija je z powrotem
+  let nad = false, nazwa = '';
+  const zwin = () => pigulka.classList.toggle('is-small', window.scrollY > 140 && !nad);
+  if (MYSZ) {
+    pigulka.addEventListener('pointerenter', () => { nad = true; zwin(); });
+    pigulka.addEventListener('pointerleave', () => { nad = pigulka.contains(document.activeElement) && document.activeElement.matches(':focus-visible'); zwin(); });
+  }
+  pigulka.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { nad = true; zwin(); } });
+  pigulka.addEventListener('focusout', e => { if (!pigulka.contains(e.relatedTarget)) { nad = false; zwin(); } });
+
+  // w zwinietym menu widac, w ktorej czesci strony jestes
+  const nazwy = new Map(linki.map(a => [a.hash.slice(1), a]));
+  nazwy.set('rolki', linki[0]);
+  const sekcje = [...document.querySelectorAll('main section[id]')];
+  function gdzie() {
+    zwin();
+    const teraz = sekcje.filter(s => s.getBoundingClientRect().top < window.innerHeight * .45).pop();
+    const link = nazwy.get(teraz?.id) || null;
+    if (link !== biezacy) {
+      biezacy?.removeAttribute('aria-current');
+      link?.setAttribute('aria-current', 'true');
+      biezacy = link;
+      if (!nav.matches(':hover')) plamka(biezacy);
+    }
+    const nowa = !szerokie() ? 'Menu' : link ? link.textContent : teraz?.id === 'kontakt' ? (EN ? 'Contact' : 'Kontakt') : 'Menu';
+    if (nowa === nazwa) return;
+    const pierwsza = !nazwa;
+    nazwa = nowa;
+    przycisk.setAttribute('aria-label', nowa === 'Menu' ? 'Menu' : 'Menu: ' + nowa);
+    napis.textContent = nowa;
+    if (RUCH && !pierwsza) napis.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  let czeka = false;
+  const pozniej = () => { if (!czeka) { czeka = true; setTimeout(() => { czeka = false; gdzie(); }, 90); } };
+  window.addEventListener('scroll', pozniej, { passive: true });
+  window.addEventListener('resize', pozniej);
+  gdzie();
 })();
 
 // ─── PODGLAD ROLKI: krotka petla bez dzwieku ───
@@ -31,25 +148,23 @@
 
   document.querySelectorAll('.clip__loop').forEach(video => {
     const button = video.closest('.path__screen').querySelector('.clip__pause');
-    let stoppedByUser = false;
+    let stoppedByUser = false, widac = false;
 
-    const play = () => video.play().catch(() => { /* przegladarka zabronila, zostaje obrazek */ });
+    const graj = () => {
+      if (widac && !stoppedByUser && !korzen.classList.contains('spokoj')) video.play().catch(() => { /* przegladarka zabronila, zostaje obrazek */ });
+      else video.pause();
+    };
     const label = () => {
       button.classList.toggle('is-paused', stoppedByUser);
       button.setAttribute('aria-label', stoppedByUser ? button.dataset.graj : button.dataset.pauza);
     };
 
-    button.addEventListener('click', () => {
-      stoppedByUser = !stoppedByUser;
-      if (stoppedByUser) video.pause(); else play();
-      label();
-    });
+    button.addEventListener('click', () => { stoppedByUser = !stoppedByUser; graj(); label(); });
+    document.addEventListener('spokoj', graj);
     button.hidden = false;
     label();
 
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !stoppedByUser) play(); else video.pause();
-    }, { threshold: 0.25 }).observe(video);
+    new IntersectionObserver(([entry]) => { widac = entry.isIntersecting; graj(); }, { threshold: 0.25 }).observe(video);
   });
 })();
 
@@ -171,3 +286,470 @@
     }
   });
 })();
+
+// ─── WEJSCIA: naglowki slowo po slowie, listy jedno po drugim ───
+// Dzieli tekst na slowa. Twarde spacje zostaja w srodku slowa, wiec "z formularzem" sie nie rozdzieli.
+function potnij(el) {
+  const slowa = [];
+  (function idz(wezel) {
+    for (const d of [...wezel.childNodes]) {
+      if (d.nodeType === Node.ELEMENT_NODE) { idz(d); continue; }
+      if (d.nodeType !== Node.TEXT_NODE) continue;
+      const nowe = document.createDocumentFragment();
+      for (const kawalek of d.textContent.split(/([ \n\t]+)/)) {
+        if (!kawalek) continue;
+        if (!kawalek.trim() && !kawalek.includes('\u00a0')) { nowe.append(' '); continue; }
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.textContent = kawalek;
+        slowa.push(s);
+        nowe.append(s);
+      }
+      d.replaceWith(nowe);
+    }
+  })(el);
+  return slowa;
+}
+
+if (RUCH) {
+  const obserwator = new IntersectionObserver(wpisy => {
+    // te, ktore pojawily sie razem, wchodza jedno po drugim
+    wpisy.filter(w => w.isIntersecting).forEach((w, i) => {
+      if (w.target.parentElement.hasAttribute('data-kolejno')) w.target.style.setProperty('--i', i);
+      w.target.classList.add('jest');
+      obserwator.unobserve(w.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  document.querySelectorAll('[data-slowa]').forEach(h => {
+    potnij(h).forEach((s, i, w) => s.style.setProperty('--i', w.length > 9 ? (i * 9 / w.length).toFixed(2) : i));
+    h.classList.add('is-pociete');
+    if (!h.closest('.hero')) obserwator.observe(h);
+  });
+  document.querySelectorAll('.napis').forEach(h => {
+    h.querySelectorAll('.w').forEach((s, i) => s.style.setProperty('--i', i));
+    obserwator.observe(h);
+  });
+  document.querySelectorAll('[data-wejscie], [data-kolejno] > *').forEach(el => obserwator.observe(el));
+}
+
+// ─── RESZTA PROJEKTU GAWRON LABS: zdjecia wczytuja sie, gdy ktos siega po przycisk ───
+(function () {
+  const reszta = document.querySelector('.reszta');
+  if (!reszta) return;
+  const wczytaj = () => reszta.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; });
+  ['pointerenter', 'pointerdown', 'focusin'].forEach(z => reszta.firstElementChild.addEventListener(z, wczytaj, { once: true, passive: true }));
+})();
+
+// ─── TASMA FILMOW: zdjecia wczytuja sie, zanim ktos przesunie ja palcem ───
+(function () {
+  const tasma = document.getElementById('tasma');
+  if (!tasma) return;
+  new IntersectionObserver(([w], o) => {
+    if (!w.isIntersecting) return;
+    o.disconnect();
+    tasma.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; });
+  }, { rootMargin: '700px 0px' }).observe(tasma);
+})();
+
+// ─── KARTY Z GLEBIA ───
+// Zwykla miniatura jest od razu. Gdy strona sie wczyta, klada sie na niej dwa kadry:
+// tlo i wycieta postac. Przesuwane osobno daja wrazenie przestrzeni.
+const glebie = new Map();
+function przesun(thumb, x, y) {
+  const g = glebie.get(thumb);
+  if (!g) return;
+  const w = g.w;
+  g.przod.style.translate = `${(x * w * .014).toFixed(2)}px ${(y * w * .008).toFixed(2)}px`;
+  g.tlo.style.translate = `${(-x * w * .026).toFixed(2)}px ${(-y * w * .014).toFixed(2)}px`;
+}
+if (RUCH && !navigator.connection?.saveData) {
+  const zlecone = new Set();
+  const naklada = async thumb => {
+    if (zlecone.has(thumb)) return;
+    zlecone.add(thumb);
+    const wzor = thumb.querySelector('img');
+    const adres = r => wzor.getAttribute('src').replace(/film-.*$/, `karta-${thumb.dataset.glebia}-${r}`);
+    const warstwa = r => {
+      const i = new Image();
+      i.className = `glebia__${r}`;
+      i.alt = '';
+      i.sizes = wzor.sizes;
+      // te same szerokosci, co zwykla miniatura; najwieksza bierze tylko telefon z bardzo gestym ekranem
+      i.srcset = [480, 720, 1080].filter(s => wzor.srcset.includes(`${s}w`)).map(s => `${adres(r)}-${s}.webp ${s}w`).join(', ');
+      i.src = `${adres(r)}-720.webp`;
+      return i;
+    };
+    const tlo = warstwa('tlo'), przod = warstwa('przod');
+    try { await Promise.all([tlo.decode(), przod.decode()]); } catch { return; /* zostaje zwykla miniatura */ }
+    const g = document.createElement('span');
+    g.className = 'glebia';
+    g.setAttribute('aria-hidden', 'true');
+    g.append(tlo, przod);
+    wzor.after(g);
+    glebie.set(thumb, { tlo, przod, w: thumb.offsetWidth });
+    g.offsetWidth;   // zeby pojawily sie plynnie
+    g.classList.add('is-gotowa');
+    document.dispatchEvent(new Event('glebia'));
+  };
+  const blisko = new IntersectionObserver(wpisy => wpisy.forEach(w => {
+    if (!w.isIntersecting) return;
+    // filmy z tasmy ida razem, bo te z prawej sa jeszcze poza ekranem
+    const tasma = w.target.closest('#tasma');
+    (tasma ? tasma.querySelectorAll('[data-glebia]') : [w.target]).forEach(t => { blisko.unobserve(t); naklada(t); });
+  }), { rootMargin: '500px' });
+  const start = () => document.querySelectorAll('[data-glebia]').forEach(t => blisko.observe(t));
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  window.addEventListener('resize', () => glebie.forEach((g, thumb) => { g.w = thumb.offsetWidth; }));
+}
+
+// ─── TALIA TRZECH FILMOW ───
+// Karta z wierzchu co kilka sekund idzie na spod. Mozna ja tez odrzucic palcem albo mysza.
+(function () {
+  const talia = document.getElementById('talia');
+  const hero = document.getElementById('hero');
+  if (!RUCH || !talia) return;
+
+  // miejsca: przod, prawo, lewo. Odleglosci w szerokosciach karty, obrot w stopniach
+  const komputer = [{ x: 0, y: 0, r: -2, s: 1 }, { x: .56, y: .04, r: 8, s: .86 }, { x: -.56, y: .06, r: -9, s: .86 }];
+  const telefon = [{ x: 0, y: 0, r: -2, s: 1 }, { x: .43, y: .04, r: 7, s: .82 }, { x: -.43, y: .06, r: -8, s: .82 }];
+  const karty = [...talia.children].map((el, i) => ({
+    el, link: el.querySelector('.clip'), thumb: el.querySelector('.clip__thumb'), widoki: el.querySelector('.clip__views'), slowo: el.querySelector('.clip__word'),
+    x: 0, y: .55, r: [0, -16, 16][i], s: .78, lx: 0, vx: 0, vy: 0, vr: 0, vs: 0, wolna: false, wylot: null
+  }));
+  let kolej = [0, 2, 1];                 // ktora karta stoi na ktorym miejscu
+  let W = 1, kx = 0, ky = 0, nx = 0, ny = 0, rozsun = 0;
+  let chwyt = null, poRzucie = false, nad = false, widac = true, zegar = 0;
+
+  const mierz = () => { W = karty[0].el.offsetWidth; obudz(rusz); };
+  function warstwy() {
+    kolej.forEach((nr, m) => {
+      const k = karty[nr];
+      k.el.style.zIndex = k.wylot ? 4 : [3, 2, 1][m];
+      k.el.classList.toggle('is-front', m === 0);
+    });
+  }
+
+  // kier -1: karta z wierzchu wylatuje w lewo, na wierzch wchodzi prawa. +1 odwrotnie
+  function nastepna(kier) {
+    const [przod, prawo, lewo] = kolej;
+    karty[przod].wylot = { x: kier * 1.08, y: -.05, r: kier * 13, s: .93 };
+    kolej = kier < 0 ? [prawo, lewo, przod] : [lewo, przod, prawo];
+    warstwy();
+    obudz(rusz);
+    nastaw();
+  }
+  function nastaw() {
+    clearTimeout(zegar);
+    zegar = setTimeout(() => {
+      const wolno = widac && !nad && !chwyt && !document.hidden && !korzen.classList.contains('spokoj') && !korzen.classList.contains('player-open');
+      if (wolno) nastepna(-1); else nastaw();
+    }, 5200);
+  }
+
+  function rusz(dt) {
+    const mieksza = 1 - Math.exp(-dt * 7);
+    nx += (kx - nx) * mieksza; ny += (ky - ny) * mieksza;
+    let zyje = Math.abs(kx - nx) + Math.abs(ky - ny) > .003;
+    const miejsca = szerokie() ? komputer : telefon;
+
+    kolej.forEach((nr, m) => {
+      const k = karty[nr];
+      if (!k.wolna) return;
+      const trzymana = chwyt?.ruszony && chwyt.k === k;
+      const cel = k.wylot || miejsca[m];
+      const tx = trzymana ? chwyt.dx / W : cel.x, ty = trzymana ? chwyt.dy / W * .3 : cel.y;
+      const tr = trzymana ? cel.r + chwyt.dx / W * 13 : cel.r, ts = trzymana ? 1.02 : cel.s;
+      const sila = trzymana ? 480 : 92, opor = trzymana ? 42 : 14.5;
+      // sprezyna liczona malymi krokami, zeby nie rozjechala sie przy wolnych klatkach
+      const n = Math.ceil(dt / .008), h = dt / n;
+      for (let i = 0; i < n; i++) {
+        k.vx += ((tx - k.x) * sila - k.vx * opor) * h; k.x += k.vx * h;
+        k.vy += ((ty - k.y) * sila - k.vy * opor) * h; k.y += k.vy * h;
+        k.vr += ((tr - k.r) * sila - k.vr * opor) * h; k.r += k.vr * h;
+        k.vs += ((ts - k.s) * sila - k.vs * opor) * h; k.s += k.vs * h;
+      }
+      // dopiero gdy karta minie sasiednia, chowa sie pod spod
+      if (k.wylot && Math.abs(k.x) > .82) { k.wylot = null; warstwy(); }
+      zyje ||= !!k.wylot || trzymana || Math.abs(tx - k.x) + Math.abs(ty - k.y) + Math.abs(ts - k.s) > .0008 || Math.abs(k.vx) + Math.abs(k.vy) > .002 || Math.abs(tr - k.r) > .02;
+
+      // etykieta prawej karty przechodzi na jej widoczna strone
+      const lx = m === 1 && !k.wylot ? W - (k.widoki.offsetWidth - k.slowo.offsetWidth) - 24 : 0;
+      k.lx += (lx - k.lx) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(lx - k.lx) > .3) zyje = true; else k.lx = lx;
+      k.widoki.style.translate = `${k.lx.toFixed(1)}px`;
+
+      const blizej = [1, .55, .4][m];
+      const x = k.x * (1 + rozsun * (szerokie() ? .3 : .06)) * W + nx * blizej * 12;
+      const y = k.y * W + ny * blizej * 8 - rozsun * W * [.1, .22, .16][m];
+      k.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${(k.r * (1 + rozsun * .5)).toFixed(3)}deg) rotateX(${(-ny * 5 * blizej).toFixed(2)}deg) rotateY(${(nx * 7 * blizej).toFixed(2)}deg) scale(${k.s.toFixed(4)})`;
+      przesun(k.thumb, nx * blizej - k.x * .9, ny * blizej - rozsun * .9);
+    });
+    return zyje;
+  }
+
+  // kursor nad poczatkiem strony lekko obraca talie
+  if (MYSZ) {
+    hero.addEventListener('pointermove', e => {
+      const p = talia.getBoundingClientRect();
+      kx = tnij((e.clientX - p.left - p.width / 2) / (ekran.w * .5), -1, 1);
+      ky = tnij((e.clientY - p.top - p.height / 2) / (ekran.h * .5), -1, 1);
+      obudz(rusz);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { kx = ky = 0; obudz(rusz); });
+    talia.addEventListener('pointerenter', () => { nad = true; });
+    talia.addEventListener('pointerleave', () => { nad = false; nastaw(); });
+  }
+
+  // odrzucanie karty
+  talia.addEventListener('pointerdown', e => {
+    const k = karty[kolej[0]];
+    if (e.button || !k.el.contains(e.target)) return;
+    chwyt = { k, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, v: 0, t: e.timeStamp, ruszony: false };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!chwyt || e.pointerId !== chwyt.id) return;
+    const dx = e.clientX - chwyt.x;
+    if (!chwyt.ruszony) {
+      if (Math.abs(dx) < 8) return;
+      chwyt.ruszony = true;
+      talia.classList.add('is-chwyt');
+      try { chwyt.k.link.setPointerCapture(e.pointerId); } catch { /* wskaznik juz puszczony */ }
+    }
+    const dt = Math.max(1, e.timeStamp - chwyt.t);
+    chwyt.v = chwyt.v * .5 + (dx - chwyt.dx) / dt * .5;
+    chwyt.t = e.timeStamp; chwyt.dx = dx; chwyt.dy = e.clientY - chwyt.y;
+    obudz(rusz);
+  });
+  const pusc = e => {
+    if (!chwyt || e.pointerId !== chwyt.id) return;
+    const { ruszony, dx, v } = chwyt;
+    chwyt = null;
+    talia.classList.remove('is-chwyt');
+    if (!ruszony) return;
+    poRzucie = e.type === 'pointerup';
+    setTimeout(() => { poRzucie = false; }, 60);
+    if (Math.abs(dx) > W * .3 || Math.abs(v) > .55) nastepna(dx < 0 ? -1 : 1);
+    obudz(rusz);
+  };
+  window.addEventListener('pointerup', pusc);
+  window.addEventListener('pointercancel', pusc);
+  talia.addEventListener('dragstart', e => e.preventDefault());
+  // po odrzuceniu karty nie otwieramy filmu
+  talia.addEventListener('click', e => { if (poRzucie) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // klawiatura: karta z zaznaczeniem wychodzi na wierzch
+  talia.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const m = kolej.findIndex(nr => karty[nr].link === e.target);
+    if (m > 0) nastepna(m === 1 ? -1 : 1);
+  });
+
+  scena(hero, [0, 0], [1, 0], p => { rozsun = p; obudz(rusz); });
+  new IntersectionObserver(([w]) => { widac = w.isIntersecting; }).observe(talia);
+  document.addEventListener('glebia', () => obudz(rusz));
+  window.addEventListener('resize', mierz);
+
+  // wejscie: karty wpadaja jedna po drugiej, gdy glowna miniatura jest gotowa
+  let ruszylo = false;
+  const wejdz = () => {
+    if (ruszylo) return;
+    ruszylo = true;
+    talia.classList.add('is-zywa');
+    warstwy();
+    mierz();
+    hero.classList.add('is-start');
+    hero.querySelector('[data-slowa]')?.classList.add('jest');
+    [2, 1, 0].forEach((nr, i) => setTimeout(() => { karty[nr].wolna = true; karty[nr].el.classList.add('jest'); obudz(rusz); }, 260 + i * 150));
+    setTimeout(() => korzen.classList.add('is-klienci'), 950);
+    nastaw();
+  };
+  karty[0].thumb.querySelector('img').decode().then(wejdz, wejdz);
+  setTimeout(wejdz, 1200);
+})();
+
+// ─── KLIENCI: przesuwajacy sie pasek ───
+(function () {
+  const pas = document.querySelector('.pas');
+  if (!RUCH || !pas) return;
+  const kopia = pas.firstElementChild.cloneNode(true);
+  kopia.setAttribute('aria-hidden', 'true');
+  pas.append(kopia);
+  pas.classList.add('is-moving');
+})();
+
+// ─── PRZYCISK, KTORY ZATRZYMUJE CALY RUCH WLASNY ───
+(function () {
+  const przycisk = document.getElementById('ruchBtn');
+  if (!RUCH || !przycisk) return;
+  const ustaw = stoi => {
+    korzen.classList.toggle('spokoj', stoi);
+    przycisk.classList.toggle('is-paused', stoi);
+    przycisk.setAttribute('aria-label', stoi ? przycisk.dataset.graj : przycisk.dataset.pauza);
+    document.dispatchEvent(new Event('spokoj'));
+  };
+  przycisk.addEventListener('click', () => ustaw(!korzen.classList.contains('spokoj')));
+  przycisk.hidden = false;
+  ustaw(false);
+})();
+
+if (RUCH) {
+  // ─── CIEMNE CZESCI: z zaokraglonej karty na cala szerokosc ───
+  document.querySelectorAll('.panel__tlo').forEach(tlo => {
+    const sekcja = tlo.parentElement, ostatnia = sekcja.id === 'kontakt';
+    let wejscie = 0, wyjscie = 0;
+    const rysuj = () => {
+      const k = Math.max(1 - gladko(wejscie), gladko(wyjscie));
+      const bok = (k * Math.min(ekran.w * .045, 76)).toFixed(1), r = (k * 56).toFixed(1);
+      tlo.style.clipPath = k < .003 ? 'none' : `inset(0 ${bok}px round ${r}px ${r}px ${ostatnia ? '0 0' : `${r}px ${r}px`})`;
+    };
+    scena(sekcja, [0, 1], [0, .2], p => { wejscie = p; rysuj(); });
+    if (!ostatnia) scena(sekcja, [1, .8], [1, .1], p => { wyjscie = p; rysuj(); });
+  });
+
+  // ─── AKAPIT ZAPALA SIE SLOWO PO SLOWIE ───
+  document.querySelectorAll('.swiatlo').forEach(akapit => {
+    const slowa = potnij(akapit);
+    scena(akapit, [0, .84], [1, .52], p => slowa.forEach((s, i) => s.classList.toggle('jest', p * (slowa.length + 2) > i + .5)));
+  });
+
+  // ─── DROGA UCZNIA: ekrany rozkladaja sie ze stosu, linia prowadzi od kroku do kroku ───
+  const droga = document.querySelector('.path');
+  if (droga) {
+    const kroki = [...droga.children].map(li => ({ li, ekranik: li.querySelector('.path__screen'), tekst: li.querySelector('.path__text') }));
+    const linia = (k, f) => {
+      k.li.classList.toggle('jest', f > 0);
+      k.tekst.style.setProperty('--krok', tnij(f).toFixed(3));
+    };
+    scena(droga, [0, .92], [0, .22], p => {
+      if (!szerokie()) return;
+      const e = gladko(tnij(p / .62)), krok = kroki[1].li.offsetLeft - kroki[0].li.offsetLeft;
+      kroki.forEach((k, i) => {
+        const od = i - 2, stos = 1 - e;
+        k.ekranik.style.transform = e === 1 ? '' : `translate3d(${(-od * krok * stos * .97).toFixed(1)}px, ${(stos * (90 + Math.abs(od) * 14)).toFixed(1)}px, 0) rotate(${(od * 6 * stos).toFixed(2)}deg) scale(${(1 - stos * .14).toFixed(4)})`;
+        k.li.style.zIndex = 3 - Math.abs(od);
+        linia(k, (p - .5) / .5 * 5 - i + .01);
+      });
+    });
+    // telefon: kazdy krok wchodzi osobno
+    kroki.forEach((k, i) => scena(k.li, [0, .95], [.5, .5], p => {
+      if (szerokie()) return;
+      const e = gladko(tnij(p * 1.5));
+      k.li.style.zIndex = '';
+      k.ekranik.style.transform = e === 1 ? '' : `translate3d(${(-30 * (1 - e)).toFixed(1)}px, ${(50 * (1 - e)).toFixed(1)}px, 0) rotate(${(-8 * (1 - e)).toFixed(2)}deg) scale(${(.86 + .14 * e).toFixed(4)})`;
+      linia(k, (p - .55) / .45);
+    }));
+  }
+
+  // ─── ZRZUTY STRONY: karty podnosza sie z przechylenia ───
+  document.querySelectorAll('.case figure').forEach(f => {
+    scena(f, [0, 1.02], [0, .5], p => {
+      const o = 1 - gladko(p), kat = szerokie() ? 24 : 14;
+      f.style.transform = o ? `perspective(1300px) translate3d(0, ${(o * 110).toFixed(1)}px, 0) rotateX(${(o * kat).toFixed(2)}deg) scale(${(1 - o * .13).toFixed(4)})` : '';
+    });
+  });
+
+  // strona Gawron Labs przewija sie w swojej ramce: gdy ramka jest na srodku, widac poczatek strony
+  document.querySelectorAll('.okno').forEach(okno => {
+    const obraz = okno.querySelector('img');
+    scena(okno, [0, .26], [1, .26], p => { obraz.style.transform = `translate3d(0, ${(-gladko(p) * (obraz.offsetHeight - okno.clientHeight)).toFixed(1)}px, 0)`; });
+  });
+
+  // ─── TASMA FILMOW ───
+  const tasma = document.getElementById('tasma');
+  if (tasma) {
+    const pozycje = [...tasma.children];
+    pozycje.forEach((li, i) => li.style.setProperty('--i', i));
+    new IntersectionObserver(([w], o) => { if (w.isIntersecting) { tasma.classList.add('jest'); o.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' }).observe(tasma);
+
+    const karty = pozycje.map(li => li.querySelector('.clip__thumb')).filter(Boolean).map(thumb => ({ thumb, x: 0, nx: 0, ny: 0, kx: 0, ky: 0 }));
+    let px = 0;
+    const rysuj = dt => {
+      let zyje = false;
+      karty.forEach(k => {
+        const t = 1 - Math.exp(-(dt || .016) * 8);
+        k.nx += (k.kx - k.nx) * t; k.ny += (k.ky - k.ny) * t;
+        zyje ||= Math.abs(k.kx - k.nx) + Math.abs(k.ky - k.ny) > .004;
+        // im dalej od srodka ekranu, tym bardziej postac odsuwa sie od tla
+        const srodek = (k.x + k.thumb.offsetWidth / 2 - px) / ekran.w - .5;
+        przesun(k.thumb, tnij(k.nx - srodek * 1.5, -1, 1), k.ny);
+      });
+      return zyje;
+    };
+    const mierz = () => karty.forEach(k => { k.x = k.thumb.closest('li').offsetLeft; });
+    mierz();
+    window.addEventListener('resize', mierz);
+    document.addEventListener('glebia', () => obudz(rysuj));
+
+    // rusza dopiero, gdy widac ja cala, wiec kazdy film (takze pierwszy i ostatni) da sie obejrzec
+    const zapas = () => Math.max(0, tasma.offsetWidth - ekran.w);
+    const przejazd = scena(tasma, [1, 1], [.2, .08], p => {
+      if (!szerokie()) { tasma.style.transform = ''; return; }
+      px = p * zapas();
+      tasma.style.transform = `translate3d(${(-px).toFixed(1)}px, 0, 0)`;
+      obudz(rysuj);
+    });
+    // klawiatura: film z zaznaczeniem przyjezdza na srodek ekranu
+    tasma.addEventListener('focusin', e => {
+      if (!szerokie() || !zapas() || !e.target.matches(':focus-visible')) return;
+      const li = e.target.closest('li'), cel = tnij((li.offsetLeft + li.offsetWidth / 2 - ekran.w / 2) / zapas());
+      window.scrollTo({ top: przejazd.a + cel * (przejazd.b - przejazd.a) });
+    });
+    tasma.addEventListener('scroll', () => { if (!szerokie()) { px = tasma.scrollLeft; obudz(rysuj); } }, { passive: true });
+
+    // pod kursorem karta odchyla sie w jego strone
+    if (MYSZ) karty.forEach(k => {
+      const link = k.thumb.closest('.clip');
+      link.addEventListener('pointermove', e => {
+        const r = link.getBoundingClientRect();
+        k.kx = tnij((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+        k.ky = tnij((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+        k.thumb.style.transform = `perspective(900px) rotateX(${(-k.ky * 7).toFixed(2)}deg) rotateY(${(k.kx * 9).toFixed(2)}deg) scale(1.03)`;
+        obudz(rysuj);
+      }, { passive: true });
+      link.addEventListener('pointerleave', () => { k.kx = k.ky = 0; k.thumb.style.transform = ''; obudz(rysuj); });
+    });
+  }
+
+  // ─── OS CZASU: glowica jedzie razem z przewijaniem ───
+  const os = document.getElementById('os');
+  if (os) {
+    scena(os, [0, .74], [.62, .4], p => { if (szerokie()) os.style.setProperty('--p', p.toFixed(4)); });
+    os.querySelectorAll('.track__line').forEach(sciezka => scena(sciezka, [0, .8], [1, .62], p => {
+      if (szerokie()) sciezka.style.removeProperty('--p'); else sciezka.style.setProperty('--p', p.toFixed(4));
+    }));
+  }
+
+  // ─── PODPIS PRZY KURSORZE ───
+  if (MYSZ) {
+    const podpis = document.createElement('span');
+    podpis.className = 'kursor';
+    podpis.setAttribute('aria-hidden', 'true');
+    document.body.append(podpis);
+    let x = 0, y = 0, tx = 0, ty = 0, nad = null;
+    const idz = dt => {
+      const t = 1 - Math.exp(-dt * 16);
+      x += (tx - x) * t; y += (ty - y) * t;
+      podpis.style.transform = `translate3d(${(x + 16).toFixed(1)}px, ${(y + 18).toFixed(1)}px, 0)`;
+      return Math.abs(tx - x) + Math.abs(ty - y) > .2;
+    };
+    document.addEventListener('pointermove', e => {
+      const film = e.target.closest?.('a.clip') || null;
+      tx = e.clientX; ty = e.clientY;
+      if (film !== nad) {
+        if (film && !nad) { x = tx; y = ty; }
+        nad = film;
+        if (film) podpis.textContent = film.dataset.embed ? (EN ? 'Play' : 'Odtwórz') : (EN ? 'Open TikTok' : 'Otwórz TikToka');
+        podpis.classList.toggle('is-on', !!film);
+      }
+      if (nad) obudz(idz);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { nad = null; podpis.classList.remove('is-on'); });
+    window.addEventListener('scroll', () => { if (nad) { nad = null; podpis.classList.remove('is-on'); } }, { passive: true });
+  }
+
+  zmierz();
+  document.fonts?.ready.then(zmierz);
+}
+
+// Na samym koncu: gdyby cos wyzej sie wywrocilo, naglowek strony wylaczy ruch i pokaze cala tresc.
+window.ruchGotowy = true;

@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fafafa" />
   <!-- podglad po wklejeniu linku (Messenger, LinkedIn, WhatsApp) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Damian Sadło" />
@@ -28,86 +28,106 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
+  <script>
+    // Ruch wlacza skrypt. Gdy sie nie wczyta albo ktos ma w systemie ograniczony ruch, wszystko widac od razu.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('ruch');
+      setTimeout(function () { if (!window.ruchGotowy) document.documentElement.classList.remove('ruch'); }, 4000);
+    }
+  </script>
 </head>
 <body>
 
   <a class="skip" href="#tresc">Skip to content</a>
 
-  <!-- MENU -->
+  <!-- MENU: przy przewijaniu zwija sie do nazwiska i nazwy sekcji -->
   <header class="nav" id="navbar">
-    <div class="container nav__inner">
-      <button class="nav__toggle" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-      <nav class="nav__menu" id="mobileMenu" aria-label="Main menu">
-        <a href="#realizacje">Work</a>
-        <a href="#oferta">Services</a>
-        <a href="#proces">How I work</a>
-        <a href="#faq">Questions</a>
-      </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <a href="../" hreflang="pl">PL</a>
-        <a href="#" aria-current="page">EN</a>
+    <div class="pill">
+      <a class="pill__name" href="#hero">Damian Sadło</a>
+      <div class="pill__fold pill__fold--btn">
+        <button class="pill__btn" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="pill__now">Menu</span></button>
       </div>
-      <a href="#kontakt" class="btn">Get in touch</a>
+      <div class="pill__fold pill__fold--menu" id="mobileMenu">
+        <div class="pill__in">
+          <nav class="pill__nav" aria-label="Main menu">
+            <a href="#realizacje">Work</a>
+            <a href="#oferta">Services</a>
+            <a href="#proces">How I work</a>
+            <a href="#faq">Questions</a>
+          </nav>
+          <div class="lang" role="group" aria-label="Language">
+            <a href="../" hreflang="pl">PL</a>
+            <a href="#" aria-current="page">EN</a>
+          </div>
+        </div>
+      </div>
+      <a href="#kontakt" class="btn btn--sm">Get in touch</a>
     </div>
   </header>
 
   <main id="tresc">
 
+  <div class="start">
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="container hero__inner">
       <div class="hero__text">
         <p class="hero__name"><strong>Damian Sadło</strong>, video marketing for experts</p>
-        <h1>I help experts win clients with video</h1>
-        <p class="hero__sub">I plan and edit your reels, then build the website and the form that let a viewer get in touch with you.</p>
+        <h1 class="duo" data-slowa><span>I help experts</span> win clients with&nbsp;video</h1>
+        <p class="hero__sub">I plan and edit your reels, then build the website and the form that let a&nbsp;viewer get in touch with you.</p>
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--lg">Send a video, get a sample</a>
           <a href="#realizacje" class="link">See a project from reel to enquiry</a>
         </div>
       </div>
       <div class="hero__films">
-        <ul class="mosaic">
-          <li>
+        <!-- trzy najpopularniejsze shorty jako talia kart -->
+        <ul class="talia" id="talia">
+          <li class="talia__karta">
             <a class="clip" href="https://www.youtube.com/shorts/Wrha1ziZWAs" target="_blank" rel="noopener noreferrer"
                data-embed="https://www.youtube-nocookie.com/embed/Wrha1ziZWAs?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Metanowa katastrofa Bezosa. Dlaczego to wybuchło?">
-              <span class="clip__thumb">
-                <img src="../assets/film-rakieta-720.webp" srcset="../assets/film-rakieta-480.webp 480w, ../assets/film-rakieta-720.webp 720w, ../assets/film-rakieta-1080.webp 1080w" sizes="(min-width: 900px) 360px, 62vw"
+              <span class="clip__thumb" data-glebia="rakieta">
+                <img src="../assets/film-rakieta-720.webp" srcset="../assets/film-rakieta-480.webp 480w, ../assets/film-rakieta-720.webp 720w, ../assets/film-rakieta-1080.webp 1080w" sizes="(min-width: 900px) 300px, 54vw"
                      alt="Short “Metanowa katastrofa Bezosa. Dlaczego to wybuchło?”" width="1080" height="1920" fetchpriority="high" />
-                <span class="clip__views">1.08M views</span>
+                <span class="clip__views">1.08M<span class="clip__word">&nbsp;views</span></span>
               </span>
             </a>
           </li>
-          <li>
+          <li class="talia__karta">
             <a class="clip" href="https://www.youtube.com/shorts/r3tPTbOjVaQ" target="_blank" rel="noopener noreferrer"
                data-embed="https://www.youtube-nocookie.com/embed/r3tPTbOjVaQ?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Skąd ten boom na diagnozy ADHD?">
-              <span class="clip__thumb">
-                <img src="../assets/film-adhd-480.webp" srcset="../assets/film-adhd-480.webp 480w, ../assets/film-adhd-720.webp 720w, ../assets/film-adhd-1080.webp 1080w" sizes="(min-width: 900px) 180px, 31vw"
+              <span class="clip__thumb" data-glebia="adhd">
+                <img src="../assets/film-adhd-480.webp" srcset="../assets/film-adhd-480.webp 480w, ../assets/film-adhd-720.webp 720w, ../assets/film-adhd-1080.webp 1080w" sizes="(min-width: 900px) 260px, 46vw"
                      alt="Short “Skąd ten boom na diagnozy ADHD?”" width="1080" height="1920" />
-                <span class="clip__views">359K<span class="sr-only"> views</span></span>
+                <span class="clip__views">359K<span class="clip__word">&nbsp;views</span></span>
               </span>
             </a>
           </li>
-          <li>
+          <li class="talia__karta">
             <a class="clip" href="https://www.youtube.com/shorts/nkaKr5lfVoo" target="_blank" rel="noopener noreferrer"
                data-embed="https://www.youtube-nocookie.com/embed/nkaKr5lfVoo?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Rożek miażdży system matur?">
-              <span class="clip__thumb">
-                <img src="../assets/film-matury-480.webp" srcset="../assets/film-matury-480.webp 480w, ../assets/film-matury-720.webp 720w, ../assets/film-matury-1080.webp 1080w" sizes="(min-width: 900px) 180px, 31vw"
+              <span class="clip__thumb" data-glebia="matury">
+                <img src="../assets/film-matury-480.webp" srcset="../assets/film-matury-480.webp 480w, ../assets/film-matury-720.webp 720w, ../assets/film-matury-1080.webp 1080w" sizes="(min-width: 900px) 260px, 46vw"
                      alt="Short “Rożek miażdży system matur?”" width="1080" height="1920" />
-                <span class="clip__views">320K<span class="sr-only"> views</span></span>
+                <span class="clip__views">320K<span class="clip__word">&nbsp;views</span></span>
               </span>
             </a>
           </li>
         </ul>
-        <p class="hero__caption">I edited these three shorts for Nauka. To&nbsp;Lubię, a Polish science channel. Together they have over 1.7M views.</p>
+        <div class="hero__foot">
+          <p class="hero__caption">I edited these three shorts for Nauka. To&nbsp;Lubię, a&nbsp;Polish science channel. Together they have over 1.7M views.</p>
+          <button class="stop" id="ruchBtn" type="button" data-pauza="Pause animations" data-graj="Play animations" hidden></button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- KLIENCI -->
   <section class="clients" aria-labelledby="klienci">
-    <div class="container">
+    <div class="container clients__inner">
       <h2 class="clients__title" id="klienci">I have worked for</h2>
-      <ul class="clients__list">
+      <div class="pas">
+        <ul class="clients__list">
         <li>
           <img src="../assets/nauka-to-lubie.png" alt="" width="48" height="48" />
           <span><strong>Nauka. To Lubię</strong> 868K subscribers</span>
@@ -133,15 +153,28 @@
           <span><strong>Gawron Labs</strong> trading community</span>
         </li>
       </ul>
+      </div>
     </div>
   </section>
+  </div>
 
   <!-- PROJEKT: GAWRON LABS -->
   <section class="case" id="realizacje">
+    <div class="panel__tlo" aria-hidden="true"></div>
     <div class="container">
       <div class="case__head">
-        <h2>Gawron Labs: from a&nbsp;reel to a&nbsp;student panel</h2>
-        <p>Gawron Labs is a Polish trading community with 1:1 mentoring. From March to September 2026 I built the whole path a new student takes: the reels, the website, the form and the panel with lessons.</p>
+        <div class="case__text">
+          <h2 class="duo" data-slowa><span>Gawron Labs:</span> from a&nbsp;reel to a&nbsp;student panel</h2>
+          <p class="swiatlo">Gawron Labs is a&nbsp;Polish trading community with 1:1 mentoring. From March to September 2026 I built the whole path a&nbsp;new student takes: the reels, the website, the form and the panel with lessons.</p>
+        </div>
+        <figure>
+          <!-- dlugi zrzut: strona przewija sie w ramce razem z przewijaniem -->
+          <div class="okno">
+            <img src="../assets/gawron-komp-dluga-1000.webp" srcset="../assets/gawron-komp-dluga-1000.webp 1000w, ../assets/gawron-komp-dluga-2000.webp 2000w" sizes="(min-width: 1440px) 680px, (min-width: 900px) 48vw, 92vw"
+                 alt="Gawron Labs home page on a computer" width="2000" height="2250" loading="lazy" />
+          </div>
+          <figcaption>The home page, September 2026 version</figcaption>
+        </figure>
       </div>
 
       <ol class="path">
@@ -151,14 +184,14 @@
                data-embed="https://www.instagram.com/reel/DYK5UtUvSQZ/embed/" data-title="Gawron Labs: trading is a process">
               <span class="clip__thumb">
                 <video class="clip__loop" src="../assets/gawron-rolka.mp4" poster="../assets/film-gawron-glowa-720.webp" width="540" height="960" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-                <span class="clip__views">Watch<span class="sr-only"> the Gawron Labs reel</span></span>
+                <span class="clip__play"><span class="sr-only">Watch the Gawron Labs reel</span></span>
               </span>
             </a>
             <button class="clip__pause" type="button" data-pauza="Pause the preview" data-graj="Play the preview" hidden></button>
           </div>
           <div class="path__text">
-            <h3>Sees a reel</h3>
-            <p>A short film explains that trading is a process. The text, charts and 3D models are animated.</p>
+            <h3>Sees a&nbsp;reel</h3>
+            <p>A&nbsp;short film explains that trading is a&nbsp;process. The text, charts and 3D models are animated.</p>
           </div>
         </li>
         <li>
@@ -188,7 +221,7 @@
           </div>
           <div class="path__text">
             <h3>Knows what is next</h3>
-            <p>After sending it, they see a confirmation and when to expect a reply: within 24 hours.</p>
+            <p>After sending it, they see a&nbsp;confirmation and when to expect a&nbsp;reply: within 24&nbsp;hours.</p>
           </div>
         </li>
         <li>
@@ -203,190 +236,193 @@
         </li>
       </ol>
 
-      <div class="case__wide">
-        <figure>
-          <img src="../assets/gawron-komp-strona-1000.webp" srcset="../assets/gawron-komp-strona-1000.webp 1000w, ../assets/gawron-komp-strona-2000.webp 2000w" sizes="(min-width: 1440px) 965px, (min-width: 900px) 68vw, 92vw"
-               alt="Gawron Labs home page on a computer" width="2000" height="1250" loading="lazy" />
-          <figcaption>The home page on a computer, September 2026 version</figcaption>
-        </figure>
-        <figure>
-          <a class="clip" href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.instagram.com/reel/DXRuTanDnFe/embed/" data-title="Gawron Labs: how much have you spent on trading courses?">
-            <span class="clip__thumb">
-              <img src="../assets/film-gawron-wykres-480.webp" srcset="../assets/film-gawron-wykres-480.webp 480w, ../assets/film-gawron-wykres-720.webp 720w" sizes="(min-width: 900px) 340px, 92vw"
-                   alt="Frame from the reel: how much have you already spent on trading courses?" width="720" height="1280" loading="lazy" />
-              <span class="clip__views">Watch<span class="sr-only"> the second Gawron Labs reel</span></span>
-            </span>
-          </a>
-          <figcaption>Second reel: an animated chart and a counter of money spent on courses</figcaption>
-        </figure>
-      </div>
-      <div class="case__pair">
-        <figure>
-          <img src="../assets/gawron-komp-zasady-800.webp" srcset="../assets/gawron-komp-zasady-800.webp 800w, ../assets/gawron-komp-zasady-1600.webp 1600w" sizes="(min-width: 1440px) 650px, (min-width: 900px) 46vw, 92vw"
-               alt="Part of the Gawron Labs website with four rules of work" width="1600" height="1000" loading="lazy" />
-          <figcaption>The rules of work, so it is clear what to expect before the call</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/gawron-komp-formularz-800.webp" srcset="../assets/gawron-komp-formularz-800.webp 800w, ../assets/gawron-komp-formularz-1600.webp 1600w" sizes="(min-width: 1440px) 650px, (min-width: 900px) 46vw, 92vw"
-               alt="Application form on a computer with a list of next steps beside it" width="1600" height="1000" loading="lazy" />
-          <figcaption>The form, with an explanation of what happens after sending it</figcaption>
-        </figure>
-      </div>
-
-      <div class="case__scope">
-        <h3>What I did</h3>
-        <dl>
-          <div>
-            <dt>Reels and graphics</dt>
-            <dd>Editing, animated text, charts and 3D models. Instagram graphics as well.</dd>
+      <!-- reszta projektu: zwinieta, zeby sekcja byla krotka -->
+      <details class="reszta">
+        <summary class="btn btn--lg"><span>See the whole project</span><span>Show less</span></summary>
+        <div class="reszta__in">
+          <div class="case__pair">
+            <figure>
+              <img src="../assets/gawron-komp-zasady-800.webp" srcset="../assets/gawron-komp-zasady-800.webp 800w, ../assets/gawron-komp-zasady-1600.webp 1600w" sizes="(min-width: 1440px) 650px, (min-width: 900px) 46vw, 92vw"
+                   alt="Part of the Gawron Labs website with four rules of work" width="1600" height="1000" loading="lazy" />
+              <figcaption>The rules of work, so it is clear what to expect before the call</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/gawron-komp-formularz-800.webp" srcset="../assets/gawron-komp-formularz-800.webp 800w, ../assets/gawron-komp-formularz-1600.webp 1600w" sizes="(min-width: 1440px) 650px, (min-width: 900px) 46vw, 92vw"
+                   alt="Application form on a computer with a list of next steps beside it" width="1600" height="1000" loading="lazy" />
+              <figcaption>The form, with an explanation of what happens after sending it</figcaption>
+            </figure>
           </div>
-          <div>
-            <dt>Website</dt>
-            <dd>Layout, design and copy: the rules, the mentoring offer, questions and answers. The form, the confirmation page, terms and privacy policy.</dd>
+          <div class="case__dol">
+            <figure>
+              <a class="clip" href="https://www.instagram.com/reel/DXRuTanDnFe/" target="_blank" rel="noopener noreferrer"
+                 data-embed="https://www.instagram.com/reel/DXRuTanDnFe/embed/" data-title="Gawron Labs: how much have you spent on trading courses?">
+                <span class="clip__thumb">
+                  <img src="../assets/film-gawron-wykres-480.webp" srcset="../assets/film-gawron-wykres-480.webp 480w, ../assets/film-gawron-wykres-720.webp 720w" sizes="(min-width: 900px) 310px, (min-width: 621px) 230px, 42vw"
+                       alt="Frame from the reel: how much have you already spent on trading courses?" width="720" height="1280" loading="lazy" />
+                  <span class="clip__play"><span class="sr-only">Watch the second Gawron Labs reel</span></span>
+                </span>
+              </a>
+              <figcaption>Second reel: an animated chart and a&nbsp;counter of money spent on courses</figcaption>
+            </figure>
+            <div class="case__scope">
+              <h3>What I did</h3>
+              <dl>
+                <div>
+                  <dt>Reels and graphics</dt>
+                  <dd>Editing, animated text, charts and 3D models. Instagram graphics as well.</dd>
+                </div>
+                <div>
+                  <dt>Website</dt>
+                  <dd>Layout, design and copy: the rules, the mentoring offer, questions and answers. The form, the confirmation page, terms and privacy policy.</dd>
+                </div>
+                <div>
+                  <dt>Student panel</dt>
+                  <dd>Login, video lessons in five categories, free and premium materials, and a&nbsp;separate view for managing students.</dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <div>
-            <dt>Student panel</dt>
-            <dd>Login, video lessons in five categories, free and premium materials, and a separate view for managing students.</dd>
-          </div>
-        </dl>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- WIĘCEJ ROLEK -->
   <section class="films" id="rolki">
-    <div class="container">
-      <div class="head">
-        <h2>More reels</h2>
-        <p>When the footage alone is not enough, I add a chart, a map, a counter or a 3D model. Viewers see at once what you are talking about.</p>
-      </div>
-      <ul class="films__grid">
-        <li>
-          <a class="clip" href="https://www.youtube.com/shorts/U08aU-D08I8" target="_blank" rel="noopener noreferrer"
-             data-embed="https://www.youtube-nocookie.com/embed/U08aU-D08I8?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Szokujące zeznania pracowników Meta">
-            <span class="clip__thumb">
-              <img src="../assets/film-meta-480.webp" srcset="../assets/film-meta-480.webp 480w, ../assets/film-meta-720.webp 720w, ../assets/film-meta-1080.webp 1080w" sizes="(min-width: 900px) 250px, 46vw"
-                   alt="" width="1080" height="1920" loading="lazy" />
-              <span class="clip__views">282K<span class="sr-only"> views</span></span>
-            </span>
-            <strong class="clip__name">Nauka. To Lubię</strong>
-            <span class="clip__label">Animated text and 3D models</span>
-          </a>
-        </li>
+    <div class="container head">
+      <h2 class="duo" data-slowa><span>When the footage alone is not enough,</span> I&nbsp;add a&nbsp;chart, a&nbsp;map, a&nbsp;counter or a&nbsp;3D&nbsp;model.</h2>
+      <p data-wejscie>Viewers see at once what you are talking about.</p>
+    </div>
+    <!-- tasma filmow: na komputerze przesuwa sie razem z przewijaniem, na telefonie palcem -->
+      <ul class="films__grid" id="tasma">
         <li>
           <a class="clip" href="https://www.tiktok.com/@bezplanuvlog/video/7499474501663460630" target="_blank" rel="noopener noreferrer">
-            <span class="clip__thumb">
-              <img src="../assets/film-grenlandia-480.webp" srcset="../assets/film-grenlandia-480.webp 480w, ../assets/film-grenlandia-720.webp 720w, ../assets/film-grenlandia-1080.webp 1080w" sizes="(min-width: 900px) 250px, 46vw"
+            <span class="clip__thumb" data-glebia="grenlandia">
+              <img src="../assets/film-grenlandia-480.webp" srcset="../assets/film-grenlandia-480.webp 480w, ../assets/film-grenlandia-720.webp 720w, ../assets/film-grenlandia-1080.webp 1080w" sizes="(min-width: 900px) 320px, 68vw"
                    alt="" width="1080" height="1920" loading="lazy" />
-              <span class="clip__views"></span>
+              <span class="clip__play"></span>
             </span>
-            <strong class="clip__name">BezPlanu</strong>
-            <span class="clip__label">Animated map of Greenland, on TikTok</span>
+            <span class="clip__name"><strong>BezPlanu</strong></span>
+            <span class="clip__label">Animated map, on TikTok</span>
           </a>
         </li>
         <li>
           <a class="clip" href="https://www.youtube.com/shorts/dQw0T5yU2MQ" target="_blank" rel="noopener noreferrer"
              data-embed="https://www.youtube-nocookie.com/embed/dQw0T5yU2MQ?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Atak hakerski na Polskę">
-            <span class="clip__thumb">
-              <img src="../assets/film-reaktor-480.webp" srcset="../assets/film-reaktor-480.webp 480w, ../assets/film-reaktor-720.webp 720w, ../assets/film-reaktor-1080.webp 1080w" sizes="(min-width: 900px) 250px, 46vw"
+            <span class="clip__thumb" data-glebia="reaktor">
+              <img src="../assets/film-reaktor-480.webp" srcset="../assets/film-reaktor-480.webp 480w, ../assets/film-reaktor-720.webp 720w, ../assets/film-reaktor-1080.webp 1080w" sizes="(min-width: 900px) 320px, 68vw"
                    alt="" width="1080" height="1920" loading="lazy" />
-              <span class="clip__views">233K<span class="sr-only"> views</span></span>
+              <span class="clip__play"></span>
             </span>
-            <strong class="clip__name">Nauka. To Lubię</strong>
-            <span class="clip__label">A 3D model instead of a description</span>
+            <span class="clip__name"><strong>Nauka. To Lubię</strong> 233K views</span>
+            <span class="clip__label">A&nbsp;3D model instead of a&nbsp;description</span>
           </a>
         </li>
         <li>
           <a class="clip" href="https://www.instagram.com/reel/C-Z5l3QPmlB/" target="_blank" rel="noopener noreferrer"
              data-embed="https://www.instagram.com/reel/C-Z5l3QPmlB/embed/" data-title="Podróże Wojownika">
-            <span class="clip__thumb">
-              <img src="../assets/film-podroze-480.webp" srcset="../assets/film-podroze-480.webp 480w, ../assets/film-podroze-720.webp 720w" sizes="(min-width: 900px) 250px, 46vw"
+            <span class="clip__thumb" data-glebia="podroze">
+              <img src="../assets/film-podroze-480.webp" srcset="../assets/film-podroze-480.webp 480w, ../assets/film-podroze-720.webp 720w" sizes="(min-width: 900px) 320px, 68vw"
                    alt="" width="720" height="1280" loading="lazy" />
-              <span class="clip__views"></span>
+              <span class="clip__play"></span>
             </span>
-            <strong class="clip__name">Podróże Wojownika</strong>
+            <span class="clip__name"><strong>Podróże Wojownika</strong></span>
             <span class="clip__label">Captions and graphic inserts</span>
+          </a>
+        </li>
+        <li>
+          <a class="clip" href="https://www.youtube.com/shorts/U08aU-D08I8" target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/U08aU-D08I8?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Szokujące zeznania pracowników Meta">
+            <span class="clip__thumb" data-glebia="meta">
+              <img src="../assets/film-meta-480.webp" srcset="../assets/film-meta-480.webp 480w, ../assets/film-meta-720.webp 720w, ../assets/film-meta-1080.webp 1080w" sizes="(min-width: 900px) 320px, 68vw"
+                   alt="" width="1080" height="1920" loading="lazy" />
+              <span class="clip__play"></span>
+            </span>
+            <span class="clip__name"><strong>Nauka. To Lubię</strong> 282K views</span>
+            <span class="clip__label">Animated text and 3D models</span>
           </a>
         </li>
         <li>
           <a class="clip" href="https://www.youtube.com/shorts/iP732tkgkAM" target="_blank" rel="noopener noreferrer"
              data-embed="https://www.youtube-nocookie.com/embed/iP732tkgkAM?autoplay=1&amp;playsinline=1&amp;rel=0" data-title="Nauka świadomie wprowadzała w błąd?">
-            <span class="clip__thumb">
-              <img src="../assets/film-pr-480.webp" srcset="../assets/film-pr-480.webp 480w, ../assets/film-pr-720.webp 720w, ../assets/film-pr-1080.webp 1080w" sizes="(min-width: 900px) 250px, 46vw"
+            <span class="clip__thumb" data-glebia="pr">
+              <img src="../assets/film-pr-480.webp" srcset="../assets/film-pr-480.webp 480w, ../assets/film-pr-720.webp 720w, ../assets/film-pr-1080.webp 1080w" sizes="(min-width: 900px) 320px, 68vw"
                    alt="" width="1080" height="1920" loading="lazy" />
-              <span class="clip__views">232K<span class="sr-only"> views</span></span>
+              <span class="clip__play"></span>
             </span>
-            <strong class="clip__name">Nauka. To Lubię</strong>
-            <span class="clip__label">A 3D scene for the story</span>
+            <span class="clip__name"><strong>Nauka. To Lubię</strong> 232K views</span>
+            <span class="clip__label">A&nbsp;3D scene for the story</span>
           </a>
         </li>
         <li class="films__invite">
           <p>Your video could be here</p>
-          <a href="#kontakt" class="link">Send a link to it</a>
+          <a href="#kontakt" class="btn">Send a link to it</a>
         </li>
       </ul>
-    </div>
   </section>
 
   <!-- OFERTA -->
   <section class="offer" id="oferta">
     <div class="container">
       <div class="head">
-        <h2>I started with editing. Now I also do what comes before the reel and after it.</h2>
-        <p>The videos I have worked on have over 50M views in total. Take the whole path or just the reels.</p>
+        <h2 class="duo" data-slowa><span>I started with editing.</span> Now I&nbsp;also do what comes before the reel and after&nbsp;it.</h2>
+        <p data-wejscie>The videos I have worked on have over 50M views in total. Take the whole path or just the reels.</p>
       </div>
-      <!-- dwie sciezki jak na osi czasu w programie do montazu -->
+      <!-- os czasu jak w programie do montazu: glowica jedzie razem z przewijaniem i zapala klipy -->
+      <div class="os" id="os">
+      <div class="os__linijka" aria-hidden="true"></div>
       <div class="track">
         <div class="track__head">
           <h3>The whole path</h3>
-          <p>For experts who sell knowledge or a service and want viewers to get in touch.</p>
+          <p>For experts who sell knowledge or a&nbsp;service and want viewers to get in touch.</p>
         </div>
         <ul class="track__line">
-          <li>Topics and a&nbsp;plan</li>
+          <li><span>Topics and a&nbsp;plan</span></li>
           <li class="track__film"><span>Editing and animation</span></li>
-          <li>Website with copy and a&nbsp;form</li>
-          <li>Enquiries in your inbox</li>
-          <li>Panel with materials, if you teach</li>
+          <li><span>Website with copy and a&nbsp;form</span></li>
+          <li><span>Enquiries in your inbox</span></li>
+          <li><span>Panel with materials, if you teach</span></li>
         </ul>
       </div>
       <div class="track">
         <div class="track__head">
           <h3>Just the reels</h3>
-          <p>For those who already have a website and need good videos.</p>
+          <p>For those who already have a&nbsp;website and need good videos.</p>
         </div>
         <ul class="track__line">
           <li class="track__film"><span>Editing and animation</span></li>
         </ul>
       </div>
-      <p class="offer__note">Either way, the first video is ready in <span class="nb">3–5</span> working days and 2 rounds of changes are included.</p>
+      <span class="os__glowica" aria-hidden="true"></span>
+      </div>
+      <p class="offer__note" data-wejscie>Either way, the first video is ready in <span class="nb">3–5</span> working days and 2&nbsp;rounds of changes are included.</p>
     </div>
   </section>
 
   <!-- PROCES -->
   <section class="process" id="proces">
     <div class="container process__inner">
-      <h2>How I work</h2>
-      <ol class="steps">
+      <h2 data-slowa>How I work</h2>
+      <ol class="steps" data-kolejno>
         <li>
           <h3>We talk</h3>
-          <p>You tell me what you do and who you want to reach. I check what already works in your field.</p>
+          <p>You tell me what you do and who you want to reach. I&nbsp;check what already works in your field.</p>
         </li>
         <li>
           <h3>Ideas and a&nbsp;plan</h3>
-          <p>I suggest topics, an opening line and a structure for each reel. You speak in your own words, I do the rest.</p>
+          <p>I&nbsp;suggest topics, an opening line and a&nbsp;structure for each reel. You speak in your own words, I&nbsp;do the rest.</p>
         </li>
         <li>
           <h3>Editing and animation</h3>
-          <p>I look after the story and the pace, and explain the hard parts with animation.</p>
+          <p>I&nbsp;look after the story and the pace, and explain the hard parts with animation.</p>
         </li>
         <li>
           <h3>Website and form</h3>
-          <p>If viewers should get in touch with you, I build the website the reel leads to. Enquiries arrive in your inbox.</p>
+          <p>If viewers should get in touch with you, I&nbsp;build the website the reel leads to. Enquiries arrive in your inbox.</p>
         </li>
         <li>
           <h3>Changes and publishing</h3>
-          <p>2 rounds of changes are included. You get files ready for every platform and tips for publishing.</p>
+          <p>2&nbsp;rounds of changes are included. You get files ready for every platform and tips for publishing.</p>
         </li>
       </ol>
     </div>
@@ -394,49 +430,56 @@
 
   <!-- PYTANIA -->
   <section class="faq" id="faq">
-    <div class="container">
-      <h2>Questions</h2>
-      <dl class="faq__grid">
-        <div>
-          <dt>Do I have to take everything?</dt>
-          <dd>No. We can start with just the reels and add the website later.</dd>
-        </div>
-        <div>
-          <dt>Do you know finance and science?</dt>
-          <dd>Yes. I understand trading and the markets, I know what is happening on the chart and which part of what you say matters most. You do not have to explain the basics to me.</dd>
-        </div>
-        <div>
-          <dt>How long does the first video take?</dt>
-          <dd>Usually <span class="nb">3–5</span> working days from when I get the footage. For more videos we agree on a schedule.</dd>
-        </div>
-        <div>
-          <dt>Which platforms do you make videos for?</dt>
-          <dd>Mostly Instagram Reels, TikTok and YouTube Shorts. I also edit long YouTube videos and ads.</dd>
-        </div>
-        <div>
-          <dt>Will I see the video before it is published?</dt>
-          <dd>Yes, always. You approve every video, and 2 rounds of changes are included.</dd>
-        </div>
-        <div>
-          <dt>How much does it cost?</dt>
-          <dd>It depends on the number of videos and whether we build a website too. Send a link to your footage and I will edit a short sample and prepare a quote.</dd>
-        </div>
-      </dl>
+    <div class="container faq__inner">
+      <div class="faq__head">
+        <h2 data-slowa>Questions</h2>
+        <p data-wejscie>Is yours missing? <a href="#kontakt" class="link">Get in touch</a></p>
+      </div>
+      <div class="faq__list" data-kolejno>
+        <details class="faq__item" open>
+          <summary><h3>Do I have to take everything?</h3></summary>
+          <p>No. We can start with just the reels and add the website later.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Do you know finance and science?</h3></summary>
+          <p>Yes. I&nbsp;understand trading and the markets, I&nbsp;know what is happening on the chart and which part of what you say matters most. You do not have to explain the basics to me.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>How long does the first video take?</h3></summary>
+          <p>Usually <span class="nb">3–5</span> working days from when I&nbsp;get the footage. For more videos we agree on a&nbsp;schedule.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Which platforms do you make videos for?</h3></summary>
+          <p>Mostly Instagram Reels, TikTok and YouTube Shorts. I&nbsp;also edit long YouTube videos and ads.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Will I&nbsp;see the video before it is published?</h3></summary>
+          <p>Yes, always. You approve every video, and 2&nbsp;rounds of changes are included.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>How much does it cost?</h3></summary>
+          <p>It depends on the number of videos and whether we build a&nbsp;website too. Send a&nbsp;link to your footage and I&nbsp;will edit a&nbsp;short sample and prepare a&nbsp;quote.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <!-- KONTAKT -->
   <section class="kontakt" id="kontakt">
+    <div class="panel__tlo" aria-hidden="true"></div>
+    <div class="container">
+      <!-- druga linia to zaznaczony klip z uchwytami, jak w programie do montazu -->
+      <h2 class="napis"><span class="napis__linia"><span class="w">Send</span> <span class="w">a&nbsp;video,</span></span> <span class="klip"><span class="klip__tekst">get a&nbsp;sample</span></span></h2>
+    </div>
     <div class="container kontakt__grid">
-      <div class="kontakt__intro">
-        <h2>Send a video, get a sample</h2>
-        <p>Paste a link to your footage and tell me what it is about. I will edit a short part of it, so you can see what the whole could look like.</p>
+      <div class="kontakt__intro" data-wejscie>
+        <p>Paste a&nbsp;link to your footage and tell me what it is about. I&nbsp;will edit a&nbsp;short part of it, so you can see what the whole could look like.</p>
         <p>No footage yet? Tell me what you want to talk about.</p>
-        <p>Prefer Instagram? I am there as <a href="https://www.instagram.com/damiansadlo_/" target="_blank" rel="noopener noreferrer" class="link">@damiansadlo_</a>.</p>
+        <p>Prefer Instagram? I&nbsp;am there as <a href="https://www.instagram.com/damiansadlo_/" target="_blank" rel="noopener noreferrer" class="link">@damiansadlo_</a>.</p>
       </div>
       <!-- Wysylka przez Formspree: ze skryptem w tle, bez przeladowania strony;
            bez JavaScriptu zwyklym formularzem na ten sam adres. -->
-      <form class="kontakt__form" id="kontaktForm" action="https://formspree.io/f/xgawpvbl" method="POST"
+      <form class="kontakt__form" id="kontaktForm" action="https://formspree.io/f/xgawpvbl" method="POST" data-wejscie
             data-msg-ok="Thank you, your message came through. I will get back to you as soon as I can."
             data-msg-err="Sending failed. Please try again or write to me on Instagram: @damiansadlo_."
             data-msg-sending="Sending...">
@@ -451,13 +494,13 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="message">A link to your footage and a few words about it</label>
+          <label for="message">A&nbsp;link to your footage and a&nbsp;few words about it</label>
           <textarea id="message" name="message" rows="5" required></textarea>
         </div>
         <button type="submit" class="btn btn--lg" id="kontaktSubmit">Send message</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <details class="rodo">
-          <summary>I will use the details from this form only to reply to your message. <span>Details</span></summary>
+          <summary>I&nbsp;will use the details from this form only to reply to your message. <span>Details</span></summary>
           <p>The data controller is Damian Sadło. For anything about your data, write through this form or on Instagram: @damiansadlo_. Your name, email address and message are used to reply to you and discuss possible work together (GDPR Art. 6(1)(b) and (f)). The message goes through Formspree (USA) and arrives in my Gmail inbox. I keep the data for as long as we are talking or working together, unless you ask me to delete it earlier. You can also ask to access, correct, restrict or transfer your data, object to its use, or complain to the Polish data protection authority (UODO). Giving the data is voluntary, but without it I cannot reply.</p>
         </details>
       </form>
@@ -469,6 +512,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© 2026 Damian Sadło</span>
+      <a href="https://www.instagram.com/damiansadlo_/" target="_blank" rel="noopener noreferrer" class="link">Instagram</a>
       <a href="#hero" class="link">Back to top</a>
     </div>
   </footer>
