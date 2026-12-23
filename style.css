@@ -71,7 +71,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 /* skok z menu: sekcje z wlasnym odstepem u gory staja rowno z krawedzia,
    a te bez odstepu zostawiaja miejsce na plywajace menu */
 section[id] { scroll-margin-top: -72px; }
-section#oferta, section#proces, section#faq { scroll-margin-top: 44px; }
+section#proces, section#faq { scroll-margin-top: 44px; }
 
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 /* wielkosc zalezy od szerokosci kolumny, dzieki temu naglowek ma zawsze te same wiersze */
@@ -338,7 +338,7 @@ p { text-wrap: pretty; }
   body:not(.is-dol):has(.nav.is-menu) { background-color: #a9a9aa; }
   /* po skoku z menu czern siega az pod zegar telefonu, a naglowek staje tuz pod menu */
   section.case, section.kontakt { padding-top: calc(var(--section) + 44px); }
-  section#realizacje, section#kontakt { scroll-margin-top: -134px; }
+  section#gawron, section#kontakt { scroll-margin-top: -134px; }
 }
 
 /* ─── KARTA FILMU ─── */
@@ -493,7 +493,6 @@ p { text-wrap: pretty; }
 .case {
   position: relative;
   isolation: isolate;
-  margin-top: clamp(40px, 6vw, 96px);
   padding-block: var(--section);
   color: var(--gawron-ink);
   --grey: #aaa69d;
@@ -582,7 +581,7 @@ p { text-wrap: pretty; }
 }
 
 /* ─── OFERTA: OS CZASU ─── */
-.offer { padding-block: 0 var(--section); overflow-x: clip; }
+.offer { padding-block: var(--section); overflow-x: clip; }
 .os {
   --kol: clamp(200px, 21vw, 290px);
   --bok: clamp(18px, 2.2vw, 32px);
@@ -607,7 +606,7 @@ p { text-wrap: pretty; }
 .track__line {
   position: relative;
   display: grid;
-  grid-template-columns: 4fr 7fr 5fr 4fr 5fr;
+  grid-template-columns: 5fr 5fr 10fr 5fr;
   gap: 4px;
   border-radius: 14px;
   background: var(--fill);
@@ -625,7 +624,8 @@ p { text-wrap: pretty; }
   letter-spacing: -.012em;
 }
 /* klip z kadrami z jego filmow, jak na sciezce wideo */
-.track__line .track__film { grid-column: 2; padding: 12px; background: var(--ink) url(assets/klisza.webp) 0 0 / auto 124px repeat-x; }
+.track__line .track__film { grid-column: 3; padding: 12px; background: var(--ink) url(assets/klisza.webp) 0 0 / auto 124px repeat-x; }
+.track__line .track__film--dlugi { grid-column: 1 / -1; }
 .track__film span { padding: 5px 13px 6px; border-radius: 99px; background: #fff; color: var(--ink); font-size: .9375rem; }
 /* mgla schodzi z klipow tam, gdzie minela juz glowica */
 .ruch .track__line::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .84); transform-origin: 100% 50%; transform: scaleX(calc(1 - var(--p, 0))); }

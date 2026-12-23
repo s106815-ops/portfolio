@@ -212,7 +212,7 @@ document.querySelectorAll('[data-fala]').forEach(el => fala(el));
 
   // ─ w zwinietym menu widac, w ktorej czesci strony jestes
   const nazwy = new Map(linki.map(a => [a.hash.slice(1), a]));
-  nazwy.set('rolki', linki[0]);
+  nazwy.set('gawron', linki[0]);
   const sekcje = [...document.querySelectorAll('main section[id]')];
   let nazwa = '', kandydat = '';
   function gdzie() {
